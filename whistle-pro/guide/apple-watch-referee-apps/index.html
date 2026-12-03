@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- 생성 파일: newproject docs/growth/articles/en-apple-watch-referee-apps.md 을 고친 뒤 docs/release/og/make_guide_pages.py로 다시 만든다. 직접 고치지 말 것. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Apple Watch apps for soccer referees: how to choose | Whistle PRO</title>
+  <meta name="description" content="How to choose an Apple Watch app for refereeing soccer: phone-free use, added time, controls while running, records, reports and price. Six apps compared from their App Store listings." />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href="https://kkt6394.github.io/whistle-pro/guide/apple-watch-referee-apps/" />
+  <link rel="alternate" hreflang="en" href="https://kkt6394.github.io/whistle-pro/guide/apple-watch-referee-apps/" />
+  <meta property="og:title" content="Apple Watch apps for soccer referees: how to choose" />
+  <meta property="og:description" content="How to choose an Apple Watch app for refereeing soccer: phone-free use, added time, controls while running, records, reports and price. Six apps compared from their App Store listings." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kkt6394.github.io/whistle-pro/guide/apple-watch-referee-apps/" />
+  <meta property="og:image" content="https://kkt6394.github.io/whistle-pro/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://kkt6394.github.io/whistle-pro/icon.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Apple Watch apps for soccer referees: how to choose", "inLanguage": "en", "dateModified": "2026-12-03", "mainEntityOfPage": "https://kkt6394.github.io/whistle-pro/guide/apple-watch-referee-apps/", "author": {"@type": "Organization", "name": "Aiden Studio"}, "publisher": {"@type": "Organization", "name": "Whistle PRO"}, "image": "https://kkt6394.github.io/whistle-pro/guide/apple-watch-referee-apps/img/hero-1440.webp"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I referee with only an Apple Watch, no phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes with most of these apps. The table shows which ones say so in their listing."}}, {"@type": "Question", "name": "Do I still need a second watch?", "acceptedAnswer": {"@type": "Answer", "text": "An app can time stoppages for you, but any single device can run out of battery or stop. A plain watch on the other wrist is a sensible backup."}}, {"@type": "Question", "name": "Are smartwatches allowed in official matches?", "acceptedAnswer": {"@type": "Answer", "text": "Law 5 requires a watch and prohibits \"any other electronic equipment\" apart from communication devices, fitness monitoring equipment and approved body cameras. Smartwatches aren't named either way, so ask your competition or association (IFAB Law 5)."}}]}]}</script>
+  <style>
+    /* DESIGN.md 토큰: 경기장 검정·카드 차콜·칩 그라파이트·형광 조끼 라임. 그림자·그라데이션 없이 바탕 세 단계 */
+    :root { --lime: #C6FF3D; --bg: #000; --panel: #1C1C1E; --chip: #2C2C2E; --text: #fff; --soft: #d1d1d6; --muted: #8E8E93;
+      --round: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color-scheme: dark; scroll-padding-top: 76px; }
+    body { overflow-wrap: break-word; font-family: -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85; font-size: 16.5px; -webkit-text-size-adjust: 100%; }
+    ::selection { background: var(--lime); color: #000; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+    a { color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* 위 띠: 로고 + 스토어 버튼 (스크롤해도 남는다) */
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--chip); }
+    .bar div { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; }
+    .bar img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand { color: var(--text); font: 900 17px/1 var(--round); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--lime); }
+    .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--lime); color: #000;
+      font: 800 14px/1 var(--round); text-decoration: none; white-space: nowrap; }
+    .pill:hover, .btn:hover { opacity: .86; }
+
+    /* 머리: 가로 그림 → 제목 → 라임 막대 → 날짜·읽는 시간 */
+    /* 사이트 첫 페이지 그림(og-<언어>.png)과 같은 구도: 왼쪽 어두운 자리에 제목, 오른쪽에 워치 둘 */
+    .hero { max-width: 920px; margin: 20px auto 34px; padding: 0 20px; position: relative; }
+    .hero img { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--panel); }
+    .hero .head { position: absolute; left: calc(20px + 5.5%); top: 50%; transform: translateY(-50%); width: 45%; }
+    .hero h1 { margin: 0; font-size: clamp(22px, 3.3vw, 33px); line-height: 1.34; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    .hero .meta { margin: 0; color: #c7c7cc; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--round); text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(27px, 5.6vw, 40px); font-weight: 900; line-height: 1.32; letter-spacing: -0.01em; margin: 30px 0 0; }
+    .rule { width: 44px; height: 6px; border-radius: 3px; background: var(--lime); margin: 18px 0 14px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
+    .meta span + span::before { content: "·"; margin: 0 8px; }
+
+    h2 { font-size: clamp(21px, 4.2vw, 26px); font-weight: 900; line-height: 1.4; margin: 60px 0 16px; }
+    p, ul, ol, blockquote, .table, figure { margin: 0 0 18px; }
+    article p, article li { color: var(--soft); }
+    article strong { color: var(--text); }
+    .lead { font-size: 18px; line-height: 1.8; color: var(--text); }
+    ul { padding-left: 1.3em; }
+    ul li { margin-bottom: 8px; padding-left: 2px; }
+    ul li::marker { color: var(--lime); }
+    /* 번호 목록: 전광판 숫자처럼 크고 굵은 라임 숫자 */
+    ol { list-style: none; counter-reset: n; }
+    ol li { counter-increment: n; position: relative; padding: 14px 0 14px 52px; border-top: 1px solid var(--chip); }
+    ol li:last-child { border-bottom: 1px solid var(--chip); }
+    ol li::before { content: counter(n); position: absolute; left: 2px; top: 9px; color: var(--lime);
+      font: 900 30px/1.3 var(--round); font-variant-numeric: tabular-nums; }
+    blockquote { background: var(--panel); border-radius: 22px; padding: 16px 20px; }
+    blockquote p { margin: 0; color: var(--text); }
+    blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+    .table { overflow-x: auto; border-radius: 22px; background: var(--panel); scrollbar-color: var(--chip) transparent; }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--chip); min-width: 96px; }
+    th { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--chip); border-bottom: 0; }
+    td { color: var(--soft); }
+    td:first-child, th:first-child { position: sticky; left: 0; min-width: 118px; }
+    td:first-child { color: var(--text); font-weight: 800; background: var(--panel); }
+    tr:last-child td { border-bottom: 0; }
+
+    figure { margin-top: 24px; margin-bottom: 28px; }
+    .shots { display: flex; gap: 10px; justify-content: center; }
+    .shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 300px; height: auto; border-radius: 22px; background: var(--panel); }
+    .shots.one img { max-width: 320px; }
+    figcaption { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; line-height: 1.6; }
+
+    .qa { border-top: 1px solid var(--chip); padding: 18px 0 2px; }
+    .qa:last-of-type { border-bottom: 1px solid var(--chip); margin-bottom: 18px; }
+    .qa h3 { font-size: 17px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 18px;
+      font: 800 16px/1.2 var(--round); text-decoration: none; background: var(--lime); color: #000; }
+    .btn.plain { background: var(--chip); color: var(--text); }
+    /* 첫 문단 아래: 라임 요약 카드 (DESIGN.md summary-card — 라임 바탕, 검정 글자) */
+    .get { background: var(--lime); color: #000; border-radius: 24px; padding: 18px 20px 20px; margin: 26px 0 8px; }
+    .get p { color: #000; font: 800 17px/1.5 var(--round); margin: 0 0 14px; }
+    .get .btn { background: #000; color: var(--lime); }
+    .get ::selection { background: #000; color: var(--lime); }
+    .get :focus-visible { outline-color: #000; }
+    .try { background: var(--panel); border-radius: 24px; padding: 26px 22px; margin: 64px 0 0; }
+    .try img { width: 56px; height: 56px; border-radius: 13px; display: block; margin-bottom: 14px; }
+    .try h2 { margin: 0 0 8px; }
+    .try p { color: var(--soft); margin-bottom: 18px; }
+    /* 휴대폰: 그 기기의 스토어 버튼만 (아래 스크립트가 html에 ios/android를 붙인다) */
+    .ios .play, .android .ios { display: none; }
+    footer { border-top: 1px solid var(--chip); margin-top: 64px; padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    footer a { color: var(--soft); text-decoration: none; font-weight: 700; margin: 0 9px; }
+    footer a:hover { color: var(--text); }
+    footer p { margin: 12px 0 0; }
+    @media (max-width: 760px) {
+      .hero .head { position: static; transform: none; width: auto; padding: 0 8px; }
+      .hero h1 { font-size: clamp(26px, 6.4vw, 34px); margin-top: 26px; text-shadow: none; }
+      .hero .meta { margin-bottom: 4px; color: var(--muted); text-shadow: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 0 12px; margin-top: 12px; margin-bottom: 24px; }
+      .hero img { border-radius: 20px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 86% 50%; }
+      .bar .pill.both { display: none; }
+      .btn { flex: 1 1 100%; }
+      ol li { padding-left: 44px; }
+      ol li::before { font-size: 26px; }
+    }
+  </style>
+  <script>(function(){var u=navigator.userAgent;document.documentElement.className=/iPhone|iPad|iPod/.test(u)?"ios":/Android/.test(u)?"android":"";})();</script>
+</head>
+<body>
+<header class="bar"><div>
+  <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="32" height="32" />
+  <a class="brand" href="https://kkt6394.github.io/whistle-pro/">Whistle <em>PRO</em></a>
+  <a class="pill ios" href="https://apps.apple.com/us/app/id6823503970?pt=128690794&ct=guide-apple-watch-referee-apps-bar&mt=8">App Store</a>
+  <a class="pill play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dapple-watch-referee-apps%26utm_content%3Dbar">Google Play</a>
+</div></header>
+<div class="hero"><img src="img/hero-1440.webp" srcset="img/hero-720.webp 720w, img/hero-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 880px" alt="A soccer referee, with the Whistle PRO match screen on an Apple Watch and a Galaxy Watch" width="1440" height="720" fetchpriority="high" /><div class="head"><h1>Apple Watch apps for soccer referees: how to choose</h1><div class="rule"></div><p class="meta"><span>Last checked: 3 December 2026</span><span>5 min read</span></p></div></div>
+<div class="wrap">
+  <article>
+<p class="lead">An Apple Watch can replace the stopwatch, the notebook and the pencil a referee carries: it keeps match time, tracks added time, and records goals, cards and substitutions. Several apps do this, and they differ more than their store pages suggest. This guide covers what to look at and how the main apps compare.</p>
+<div class="get">
+  <p>Whistle PRO — The timer is free. Your first match gets all of PRO, free</p>
+  <div class="cta">
+    <a class="btn ios" href="https://apps.apple.com/us/app/id6823503970?pt=128690794&ct=guide-apple-watch-referee-apps-top&mt=8">Download on the App Store</a>
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dapple-watch-referee-apps%26utm_content%3Dtop">Get it on Google Play</a>
+  </div>
+</div>
+<h2>Six things to check</h2>
+<ol><li><strong>Does it work without the iPhone?</strong> Most referee apps run on the watch alone during the match and sync afterwards, so the phone can stay in your bag. Check before you rely on it.</li><li><strong>How does it measure added time?</strong> Law 7 tells the referee to allow for all playing time lost through substitutions, injuries, time-wasting, disciplinary sanctions, drinks breaks, goal celebrations and other delays (<a href="https://www.theifab.com/laws/latest/the-duration-of-the-match/">IFAB Law 7</a>). An app can help by timing stoppages separately from the running clock and showing you the total.</li><li><strong>How do you control it while running?</strong> A wet or sweaty touchscreen is hard to hit at a sprint. Some apps add physical controls. On Apple Watch, apps can respond to turning the Digital Crown but not to pressing it, which watchOS keeps for the system (<a href="https://developer.apple.com/design/human-interface-guidelines/digital-crown">Apple's guidelines</a>), so crown controls are always rotations.</li><li><strong>What can it record?</strong> Goals and cards are the minimum. Shirt numbers, substitutions, sin bins and second-yellow handling vary from app to app.</li><li><strong>What do you get after the match?</strong> A report you can send, your distance and heart rate, a heatmap.</li><li><strong>What's free and what isn't?</strong> Some apps keep the timer free, some limit match length, and one requires a subscription to record at all.</li></ol>
+<h2>Apple Watch referee apps compared</h2>
+<div class="table"><table><thead><tr><th>App</th><th>Phone-free</th><th>Stoppage time</th><th>Physical control</th><th>Sin bins</th><th>After the match</th><th>Free</th><th>Paid (US App Store)</th><th>Requires</th></tr></thead><tbody><tr><td>Whistle PRO</td><td>Yes</td><td>Stoppages timed separately, shown as suggested added time</td><td>Digital Crown: pause/resume, goal, undo (PRO)</td><td>Yes</td><td>PDF report, distance, heart rate, heatmap, replay video</td><td>Timer, added time, haptic alerts, presets, shoot-outs, score. First match: all of PRO</td><td>US$2.99/month or US$19.99/year with a 7-day trial, or US$79.99 one-time</td><td>watchOS 10</td></tr><tr><td>REFSIX</td><td>Yes</td><td>Additional-time timer; a tap records injury time</td><td>Not listed</td><td>Yes</td><td>Match report on the phone; heatmap and heart rate in PRO</td><td>Timer, incidents, sin bins</td><td>PLUS US$2.99; PRO US$11.99 and US$79.99 (periods not shown on the listing)</td><td>watchOS 8</td></tr><tr><td>Halfline</td><td>Yes</td><td>One tap counts a stoppage while the match clock keeps running; added time on the Digital Crown</td><td>Digital Crown for added time; rain mode locks the screen</td><td>Not listed</td><td>PDF or CSV report, heat map, distance, heart rate</td><td>Everything; no in-app purchases listed</td><td>–</td><td>watchOS 10</td></tr><tr><td>Soccer Referee Timer by WTSB</td><td>Yes</td><td>Measures lost time and recommends stoppage time</td><td>Action button on Apple Watch Ultra for quick access</td><td>Yes, several at once</td><td>Report on iPhone, share cards, run analysis (Pro)</td><td>Full match timer, stoppage-time calculation, haptics, score</td><td>US$1.99/month, US$17.99/year or US$149 lifetime</td><td>watchOS 10</td></tr><tr><td>Referee Watch PRO</td><td>Recording happens on the watch</td><td>One tap when play stops, another when it restarts</td><td>Digital Crown to match the official clock</td><td>Not listed</td><td>Runs, heatmap, sprints, heart rate, share image</td><td>Viewing past matches; recording needs a subscription</td><td>US$3.99/month or US$29.99/year, 7-day trial</td><td>watchOS 9</td></tr><tr><td>SFRef</td><td>Yes, including setup</td><td>Separate game, stoppage and elapsed clocks</td><td>Not listed</td><td>Yes (added in version 7.4)</td><td>Game report sent from the device</td><td>Halves up to 10 minutes</td><td>In-app purchases US$3.99 and US$6.99</td><td>watchOS 7</td></tr></tbody></table></div>
+<p>Sources: the US App Store listings for <a href="https://apps.apple.com/us/app/id6823503970">Whistle PRO</a>, <a href="https://apps.apple.com/us/app/id1235649461">REFSIX</a>, <a href="https://apps.apple.com/us/app/id6811722687">Halfline</a>, <a href="https://apps.apple.com/us/app/id6449088307">Soccer Referee Timer by WTSB</a>, <a href="https://apps.apple.com/us/app/id1346806001">Referee Watch PRO</a> and <a href="https://apps.apple.com/us/app/id1163321127">SFRef</a>. "Not listed" means the app's listing doesn't mention it. Checked on 3 December 2026; prices and features change, so check the store before you install.</p>
+<h2>Which is the best Apple Watch referee app for you?</h2>
+<p>It depends on what you need from it.</p>
+<ul><li><strong>Only a timer, free:</strong> Whistle PRO, Soccer Referee Timer by WTSB and REFSIX all keep the match timer free. Halfline is free altogether.</li><li><strong>Hands on the crown, eyes on play:</strong> Whistle PRO maps pause/resume, goal and undo to the Digital Crown. Halfline uses the crown for added time, and Referee Watch PRO uses it to correct the clock.</li><li><strong>Sin bins:</strong> REFSIX, Soccer Referee Timer by WTSB, SFRef and Whistle PRO.</li><li><strong>A report for your assignor or league:</strong> Whistle PRO and Halfline list PDF export.</li><li><strong>You may switch to Android or Garmin later:</strong> REFSIX covers Apple Watch, Wear OS and Garmin (<a href="https://refsix.com/watch-selector">REFSIX watch selector</a>). Whistle PRO covers Apple Watch and Wear OS, including Galaxy Watch.</li><li><strong>Other sports too:</strong> Referee Watch PRO lists handball, hockey, rugby and more.</li><li><strong>Still being updated:</strong> REFSIX, Referee Watch PRO and Whistle PRO list updates in October or November 2026. SFRef's last feature update is dated January 2024.</li></ul>
+<h2>How Whistle PRO handles a match</h2>
+<ol><li><strong>Before the match: pick the rules.</strong> Start from the FIFA standard and change match length, squad size, substitution limits and sin bins to fit the competition, then save it as a preset.</li><li><strong>Kick-off: one tap.</strong> The match clock starts.</li><li><strong>When play stops, turn the Digital Crown clockwise; turn it again when play restarts (PRO).</strong> The stopped time is counted on its own and shown as suggested added time. Turn the crown anticlockwise to add a goal, and back and forth twice to undo a mistake. While the clock is paused, the watch buzzes every 30 seconds so you don't forget to restart.</li><li><strong>Log goals, cautions, sendings-off and substitutions (PRO).</strong> Each one is saved with team and shirt number, and a second caution becomes a sending-off automatically. A sin-binned player's return is signalled with a buzz.</li><li><strong>The end of the half and the end of half-time arrive as a buzz</strong> on your wrist.</li><li><strong>After the match: open the iPhone app (PRO).</strong> It has the match report as a PDF or image, your heart rate, distance, sprints and a heatmap you can line up over a satellite photo of the pitch.</li></ol>
+<figure><div class="shots"><img src="img/ee4c18b7-iphone-1-kickoff.webp" alt="The Whistle PRO match screen on Apple Watch, showing match time, time remaining and the score" width="640" height="1391" loading="lazy" decoding="async" /><img src="img/52c35108-iphone-2-crown.webp" alt="Turning the Digital Crown on Apple Watch to pause, add a goal or undo" width="640" height="1391" loading="lazy" decoding="async" /></div><figcaption>The Whistle PRO match screen on Apple Watch. Pause and resume also work from the Digital Crown (PRO)</figcaption></figure>
+<figure><div class="shots"><img src="img/1b78f178-iphone-3-events.webp" alt="The match record on iPhone after the match: goals, cards and substitutions in order" width="640" height="1391" loading="lazy" decoding="async" /><img src="img/f7d94fd2-iphone-7-report.webp" alt="Exporting the match report as a PDF" width="640" height="1391" loading="lazy" decoding="async" /></div><figcaption>After the match, the record and the match report are on your phone (PRO)</figcaption></figure>
+<p>The timer, added time, haptic alerts, rule presets, shoot-outs and the score are free. If you have never used PRO, your first match opens everything in PRO for free.</p>
+<p>If you're also weighing up REFSIX, see <a href="https://kkt6394.github.io/whistle-pro/guide/refsix-alternatives/">REFSIX alternatives compared</a>.</p>
+<h2>Frequently asked questions</h2>
+<div class="qa"><h3>Can I referee with only an Apple Watch, no phone?</h3><p>Yes with most of these apps. The table shows which ones say so in their listing.</p></div>
+<div class="qa"><h3>Do I still need a second watch?</h3><p>An app can time stoppages for you, but any single device can run out of battery or stop. A plain watch on the other wrist is a sensible backup.</p></div>
+<div class="qa"><h3>Are smartwatches allowed in official matches?</h3><p>Law 5 requires a watch and prohibits "any other electronic equipment" apart from communication devices, fitness monitoring equipment and approved body cameras. Smartwatches aren't named either way, so ask your competition or association (<a href="https://www.theifab.com/laws/latest/the-referee/">IFAB Law 5</a>).</p></div>
+  </article>
+  <div class="try">
+    <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="56" height="56" />
+    <h2>Try Whistle PRO</h2>
+    <p>A match timer for soccer referees on Apple Watch and Wear OS (Galaxy Watch and others). The timer, added time and haptic alerts are free.</p>
+    <div class="cta">
+      <a class="btn ios" href="https://apps.apple.com/us/app/id6823503970?pt=128690794&ct=guide-apple-watch-referee-apps-end&mt=8">Download on the App Store</a>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dapple-watch-referee-apps%26utm_content%3Dend">Get it on Google Play</a>
+      <a class="btn plain" href="https://kkt6394.github.io/whistle-pro/">About Whistle PRO</a>
+    </div>
+  </div>
+  <footer>
+    <a href="https://kkt6394.github.io/whistle-pro/">About Whistle PRO</a><a href="https://kkt6394.github.io/whistle-pro/privacy-en.html">Privacy Policy</a><a href="https://kkt6394.github.io/whistle-pro/support-en.html">Support</a>
+    <p>© Aiden Studio</p>
+  </footer>
+</div>
+</body>
+</html>
