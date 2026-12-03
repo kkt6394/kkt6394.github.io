@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- 생성 파일: newproject docs/growth/articles/ja-two-watches.md 을 고친 뒤 docs/release/og/make_guide_pages.py로 다시 만든다. 직접 고치지 말 것. -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>サッカー審判が時計を2つ着ける理由と、スマートウォッチ1本で計る方法 | Whistle PRO</title>
+  <meta name="description" content="サッカーの審判が時計を2つ着ける理由を、競技規則と協会・審判の説明から整理。スマートウォッチ1本でアディショナルタイムを計る方法と、それでも予備の時計が要る理由をまとめます。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href="https://kkt6394.github.io/whistle-pro/ja/guide/two-watches/" />
+  <link rel="alternate" hreflang="ja" href="https://kkt6394.github.io/whistle-pro/ja/guide/two-watches/" />
+  <meta property="og:title" content="サッカー審判が時計を2つ着ける理由と、スマートウォッチ1本で計る方法" />
+  <meta property="og:description" content="サッカーの審判が時計を2つ着ける理由を、競技規則と協会・審判の説明から整理。スマートウォッチ1本でアディショナルタイムを計る方法と、それでも予備の時計が要る理由をまとめます。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kkt6394.github.io/whistle-pro/ja/guide/two-watches/" />
+  <meta property="og:image" content="https://kkt6394.github.io/whistle-pro/og-ja.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://kkt6394.github.io/whistle-pro/icon.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "サッカー審判が時計を2つ着ける理由と、スマートウォッチ1本で計る方法", "inLanguage": "ja", "dateModified": "2026-12-03", "mainEntityOfPage": "https://kkt6394.github.io/whistle-pro/ja/guide/two-watches/", "author": {"@type": "Organization", "name": "Aiden Studio"}, "publisher": {"@type": "Organization", "name": "Whistle PRO"}, "image": "https://kkt6394.github.io/whistle-pro/ja/guide/two-watches/img/hero-1440.webp"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "時計は必ず2つ必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "規則にはありません。競技規則が求めているのは「時計」です。2つ着けるのは、アディショナルタイムの計測と故障への備えのための習慣です。"}}, {"@type": "Question", "name": "ストップウォッチ機能のある時計1つでは足りませんか？", "acceptedAnswer": {"@type": "Answer", "text": "計測はできます。ただし、その1つが止まったときの備えがなくなります。"}}, {"@type": "Question", "name": "スマートウォッチのアプリなら1本で足りますか？", "acceptedAnswer": {"@type": "Answer", "text": "時間の計測は1本でできます。予備の時計を着けるかどうかは別の問題で、着けておくほうが安全です。"}}]}]}</script>
+  <style>
+    /* DESIGN.md 토큰: 경기장 검정·카드 차콜·칩 그라파이트·형광 조끼 라임. 그림자·그라데이션 없이 바탕 세 단계 */
+    :root { --lime: #C6FF3D; --bg: #000; --panel: #1C1C1E; --chip: #2C2C2E; --text: #fff; --soft: #d1d1d6; --muted: #8E8E93;
+      --round: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color-scheme: dark; scroll-padding-top: 76px; }
+    body { overflow-wrap: break-word; font-family: -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85; font-size: 16.5px; -webkit-text-size-adjust: 100%; }
+    ::selection { background: var(--lime); color: #000; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+    a { color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* 위 띠: 로고 + 스토어 버튼 (스크롤해도 남는다) */
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--chip); }
+    .bar div { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; }
+    .bar img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand { color: var(--text); font: 900 17px/1 var(--round); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--lime); }
+    .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--lime); color: #000;
+      font: 800 14px/1 var(--round); text-decoration: none; white-space: nowrap; }
+    .pill:hover, .btn:hover { opacity: .86; }
+
+    /* 머리: 가로 그림 → 제목 → 라임 막대 → 날짜·읽는 시간 */
+    /* 사이트 첫 페이지 그림(og-<언어>.png)과 같은 구도: 왼쪽 어두운 자리에 제목, 오른쪽에 워치 둘 */
+    .hero { max-width: 920px; margin: 20px auto 34px; padding: 0 20px; position: relative; }
+    .hero img { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--panel); }
+    .hero .head { position: absolute; left: calc(20px + 5.5%); top: 50%; transform: translateY(-50%); width: 45%; }
+    .hero h1 { margin: 0; font-size: clamp(22px, 3.3vw, 33px); line-height: 1.34; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    .hero .meta { margin: 0; color: #c7c7cc; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--round); text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(27px, 5.6vw, 40px); font-weight: 900; line-height: 1.32; letter-spacing: -0.01em; margin: 30px 0 0; }
+    .rule { width: 44px; height: 6px; border-radius: 3px; background: var(--lime); margin: 18px 0 14px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
+    .meta span + span::before { content: "·"; margin: 0 8px; }
+
+    h2 { font-size: clamp(21px, 4.2vw, 26px); font-weight: 900; line-height: 1.4; margin: 60px 0 16px; }
+    p, ul, ol, blockquote, .table, figure { margin: 0 0 18px; }
+    article p, article li { color: var(--soft); }
+    article strong { color: var(--text); }
+    .lead { font-size: 18px; line-height: 1.8; color: var(--text); }
+    ul { padding-left: 1.3em; }
+    ul li { margin-bottom: 8px; padding-left: 2px; }
+    ul li::marker { color: var(--lime); }
+    /* 번호 목록: 전광판 숫자처럼 크고 굵은 라임 숫자 */
+    ol { list-style: none; counter-reset: n; }
+    ol li { counter-increment: n; position: relative; padding: 14px 0 14px 52px; border-top: 1px solid var(--chip); }
+    ol li:last-child { border-bottom: 1px solid var(--chip); }
+    ol li::before { content: counter(n); position: absolute; left: 2px; top: 9px; color: var(--lime);
+      font: 900 30px/1.3 var(--round); font-variant-numeric: tabular-nums; }
+    blockquote { background: var(--panel); border-radius: 22px; padding: 16px 20px; }
+    blockquote p { margin: 0; color: var(--text); }
+    blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+    .table { overflow-x: auto; border-radius: 22px; background: var(--panel); scrollbar-color: var(--chip) transparent; }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--chip); min-width: 96px; }
+    th { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--chip); border-bottom: 0; }
+    td { color: var(--soft); }
+    td:first-child, th:first-child { position: sticky; left: 0; min-width: 118px; }
+    td:first-child { color: var(--text); font-weight: 800; background: var(--panel); }
+    tr:last-child td { border-bottom: 0; }
+
+    figure { margin-top: 24px; margin-bottom: 28px; }
+    .shots { display: flex; gap: 10px; justify-content: center; }
+    .shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 300px; height: auto; border-radius: 22px; background: var(--panel); }
+    .shots.one img { max-width: 320px; }
+    figcaption { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; line-height: 1.6; }
+
+    .qa { border-top: 1px solid var(--chip); padding: 18px 0 2px; }
+    .qa:last-of-type { border-bottom: 1px solid var(--chip); margin-bottom: 18px; }
+    .qa h3 { font-size: 17px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 18px;
+      font: 800 16px/1.2 var(--round); text-decoration: none; background: var(--lime); color: #000; }
+    .btn.plain { background: var(--chip); color: var(--text); }
+    /* 첫 문단 아래: 라임 요약 카드 (DESIGN.md summary-card — 라임 바탕, 검정 글자) */
+    .get { background: var(--lime); color: #000; border-radius: 24px; padding: 18px 20px 20px; margin: 26px 0 8px; }
+    .get p { color: #000; font: 800 17px/1.5 var(--round); margin: 0 0 14px; }
+    .get .btn { background: #000; color: var(--lime); }
+    .get ::selection { background: #000; color: var(--lime); }
+    .get :focus-visible { outline-color: #000; }
+    .try { background: var(--panel); border-radius: 24px; padding: 26px 22px; margin: 64px 0 0; }
+    .try img { width: 56px; height: 56px; border-radius: 13px; display: block; margin-bottom: 14px; }
+    .try h2 { margin: 0 0 8px; }
+    .try p { color: var(--soft); margin-bottom: 18px; }
+    /* 휴대폰: 그 기기의 스토어 버튼만 (아래 스크립트가 html에 ios/android를 붙인다) */
+    .ios .play, .android .ios { display: none; }
+    footer { border-top: 1px solid var(--chip); margin-top: 64px; padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    footer a { color: var(--soft); text-decoration: none; font-weight: 700; margin: 0 9px; }
+    footer a:hover { color: var(--text); }
+    footer p { margin: 12px 0 0; }
+    @media (max-width: 760px) {
+      .hero .head { position: static; transform: none; width: auto; padding: 0 8px; }
+      .hero h1 { font-size: clamp(26px, 6.4vw, 34px); margin-top: 26px; text-shadow: none; }
+      .hero .meta { margin-bottom: 4px; color: var(--muted); text-shadow: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 0 12px; margin-top: 12px; margin-bottom: 24px; }
+      .hero img { border-radius: 20px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 86% 50%; }
+      .bar .pill.both { display: none; }
+      .btn { flex: 1 1 100%; }
+      ol li { padding-left: 44px; }
+      ol li::before { font-size: 26px; }
+    }
+  </style>
+  <script>(function(){var u=navigator.userAgent;document.documentElement.className=/iPhone|iPad|iPod/.test(u)?"ios":/Android/.test(u)?"android":"";})();</script>
+</head>
+<body>
+<header class="bar"><div>
+  <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="32" height="32" />
+  <a class="brand" href="https://kkt6394.github.io/whistle-pro/ja/">Whistle <em>PRO</em></a>
+  <a class="pill ios" href="https://apps.apple.com/jp/app/id6823503970?pt=128690794&ct=guide-two-watches-bar&mt=8">App Store</a>
+  <a class="pill play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dtwo-watches%26utm_content%3Dbar">Google Play</a>
+</div></header>
+<div class="hero"><img src="img/hero-1440.webp" srcset="img/hero-720.webp 720w, img/hero-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 880px" alt="サッカーの審判と、Whistle PRO の試合画面を表示した Apple Watch・Galaxy Watch" width="1440" height="720" fetchpriority="high" /><div class="head"><h1>サッカー審判が時計を2つ着ける理由と、スマートウォッチ1本で計る方法</h1><div class="rule"></div><p class="meta"><span>最終確認日：2026年12月3日</span><span>約4分で読めます</span></p></div></div>
+<div class="wrap">
+  <article>
+<p class="lead">サッカーの審判が両腕に時計を着けているのを見たことがあるかもしれません。規則で決まっているわけではありませんが、多くの審判がそうしています。この記事では、その理由を協会や審判自身の説明から整理し、スマートウォッチのアプリで同じことをする方法と、アプリでは代わりにならない点をまとめます。</p>
+<div class="get">
+  <p>Whistle PRO — タイマーは無料。最初の1試合は PRO の機能がすべて無料</p>
+  <div class="cta">
+    <a class="btn ios" href="https://apps.apple.com/jp/app/id6823503970?pt=128690794&ct=guide-two-watches-top&mt=8">App Storeからダウンロード</a>
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dtwo-watches%26utm_content%3Dtop">Google Playで手に入れよう</a>
+  </div>
+</div>
+<h2>競技規則に書かれているのは「時計」だけ</h2>
+<p>サッカー競技規則 第5条「主審の用具」は、主審が携行しなければならない基本的な用具として「笛」「時計」「レッドカードとイエローカード」「ノート（または試合を記録するためのその他の道具）」を挙げています。時計の数についての記載はありません（<a href="https://www.jfa.jp/laws/soccer/2026_27/">サッカー競技規則2026/27・日本サッカー協会</a>）。</p>
+<p>つまり、2つ着けるのは規則ではなく、現場で受け継がれてきた習慣です。</p>
+<h2>理由1：止める時計と止めない時計の差で、アディショナルタイムを計る</h2>
+<p>第7条「空費された時間の追加」は、交代、負傷者の対応、時間の浪費、懲戒の罰則、飲水タイム、得点の喜びなどで空費された時間を、主審が前半・後半それぞれに追加すると定めています。そのためには「どれだけ止まっていたか」を知る必要があります。</p>
+<p>3級審判の方は、2つの時計を「計測を止める用と計測を止めない用」と説明しています（<a href="https://note.com/hachi_referee3/n/n29228d19fd65">はっち@サッカー3級審判、note、2020年</a>）。</p>
+<p>片方はキックオフから流し続け、もう片方はプレーが止まるたびに止めます。2つの差が、空費された時間の目安になります。同じ記事は、再開時に時計を押し忘れて時間が分からなくなることを防ぐため、とも書いています。</p>
+<h2>理由2：片方が止まったときの備え</h2>
+<p>もう1つの理由は予備です。多摩サッカー協会のサイトに掲載された記事（<a href="https://tama-fa.jp/主審の腕時計は1つではいけないの？/">「主審の腕時計は1つではいけないの？」2009年</a>）は、1つの時計で両方の機能を持つものも市販されているので理由1だけでは説得力に欠けるとしたうえで、転倒や選手・ボールとの接触、操作ミス、電池切れなどで試合中に時計が使えなくなることが、まれにあると説明しています。</p>
+<p>4級審判の方のブログ（<a href="http://hcondo2000.blogspot.com/2014/01/blog-post_30.html">2014年の記事</a>）にも、決まりではないが時計を2つ持つようによく言われる、という趣旨の記述があります。</p>
+<h2>スマートウォッチ1本で理由1をまかなう</h2>
+<p>理由1は、1本のウォッチの中で2つの時間を同時に計れば足ります。Whistle PRO の場合は次のようになります。</p>
+<ul><li><strong>試合時間は流れ続けます。</strong> プレーが止まったら「中断」、再開したら「再開」を記録します。</li><li><strong>中断していた時間は別に計られ</strong>、アディショナルタイムの目安として表示されます。引き算は不要です。</li><li><strong>画面を見ずに操作できます（PRO）。</strong> Apple Watch では Digital Crown を時計回りに回すと中断／再開、反時計回りでゴール、前後に2回で取り消しです。Galaxy Watch などの Wear OS では、戻るボタンやベゼルで同じ操作ができます（使えるボタンは機種によって違います）。</li><li><strong>再開の押し忘れに気づけます。</strong> 中断中は30秒ごとに振動で知らせます（Digital Crown 操作の機能、PRO）。</li><li>終了間際やハーフタイムの終わりも、手首の振動で分かります。</li></ul>
+<figure><div class="shots"><img src="img/b56bfb45-iphone-1-kickoff.webp" alt="Apple Watch の Whistle PRO 試合画面。試合時間と残り時間、スコアが表示されている" width="640" height="1391" loading="lazy" decoding="async" /><img src="img/a5571fd4-iphone-3-crown.webp" alt="Apple Watch の Digital Crown を回して中断・ゴール・取り消しを操作する説明" width="640" height="1391" loading="lazy" decoding="async" /></div><figcaption>Whistle PRO の試合画面（Apple Watch）。中断と再開は Digital Crown でも操作できます（PRO）</figcaption></figure>
+<p>試合タイマー、アディショナルタイム、振動アラートは無料で使えます。ゴール・警告・退場・交代の記録、試合報告書、走行距離やヒートマップは PRO です（月額・年額のサブスクリプションは7日間の無料トライアルつき、買い切りもあります）。PRO を使ったことがなければ、最初の1試合は PRO の機能がすべて無料で開きます。</p>
+<h2>理由2はアプリでは代わりにならない</h2>
+<p>スマートウォッチも1つの機器です。電池が切れることも、ぶつけて止まることもあります。理由2、つまり予備としての2本目は、アプリを使っても意味を失いません。</p>
+<ul><li>試合前に充電を確認する</li><li>反対の腕に、流し続けるだけの時計を1つ着けておく</li></ul>
+<p>この2つは、スマートウォッチを使う場合でもおすすめできます。</p>
+<h2>公式戦で使ってよいか</h2>
+<p>競技規則 第5条は、時計を基本的な用具とする一方で、通信用具、EPTS などのフィットネスモニタリング機器、ボディーカメラを除く「その他の電子機器」を使用できないとしています。スマートウォッチがどちらに当たるかは、条文には書かれていません。公式戦で使う前に、大会の規定や所属の協会・審判委員会に確認してください。</p>
+<h2>よくある質問</h2>
+<div class="qa"><h3>時計は必ず2つ必要ですか？</h3><p>規則にはありません。競技規則が求めているのは「時計」です。2つ着けるのは、アディショナルタイムの計測と故障への備えのための習慣です。</p></div>
+<div class="qa"><h3>ストップウォッチ機能のある時計1つでは足りませんか？</h3><p>計測はできます。ただし、その1つが止まったときの備えがなくなります。</p></div>
+<div class="qa"><h3>スマートウォッチのアプリなら1本で足りますか？</h3><p>時間の計測は1本でできます。予備の時計を着けるかどうかは別の問題で、着けておくほうが安全です。</p></div>
+  </article>
+  <div class="try">
+    <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="56" height="56" />
+    <h2>Whistle PRO を試す</h2>
+    <p>Apple Watch と Wear OS（Galaxy Watch など）に対応した、サッカー審判のための試合タイマーです。試合タイマー・アディショナルタイム・振動アラートは無料で使えます。</p>
+    <div class="cta">
+      <a class="btn ios" href="https://apps.apple.com/jp/app/id6823503970?pt=128690794&ct=guide-two-watches-end&mt=8">App Storeからダウンロード</a>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dtwo-watches%26utm_content%3Dend">Google Playで手に入れよう</a>
+      <a class="btn plain" href="https://kkt6394.github.io/whistle-pro/ja/">Whistle PROの紹介</a>
+    </div>
+  </div>
+  <footer>
+    <a href="https://kkt6394.github.io/whistle-pro/ja/">Whistle PROの紹介</a><a href="https://kkt6394.github.io/whistle-pro/privacy-ja.html">プライバシーポリシー</a><a href="https://kkt6394.github.io/whistle-pro/support-ja.html">サポート</a>
+    <p>© Aiden Studio</p>
+  </footer>
+</div>
+</body>
+</html>

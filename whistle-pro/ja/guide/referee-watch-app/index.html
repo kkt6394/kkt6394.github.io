@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- 생성 파일: newproject docs/growth/articles/ja-choosing-app.md 을 고친 뒤 docs/release/og/make_guide_pages.py로 다시 만든다. 직접 고치지 말 것. -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Apple Watch・Galaxy Watchでサッカー審判：アプリの選び方と使い方 | Whistle PRO</title>
+  <meta name="description" content="Apple WatchやGalaxy Watchでサッカーの審判をするためのアプリの選び方。対応ウォッチ・日本語・無料範囲・試合中の操作を、日本のストアで見つかる審判向けアプリで比べます。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href="https://kkt6394.github.io/whistle-pro/ja/guide/referee-watch-app/" />
+  <link rel="alternate" hreflang="ja" href="https://kkt6394.github.io/whistle-pro/ja/guide/referee-watch-app/" />
+  <meta property="og:title" content="Apple Watch・Galaxy Watchでサッカー審判：アプリの選び方と使い方" />
+  <meta property="og:description" content="Apple WatchやGalaxy Watchでサッカーの審判をするためのアプリの選び方。対応ウォッチ・日本語・無料範囲・試合中の操作を、日本のストアで見つかる審判向けアプリで比べます。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kkt6394.github.io/whistle-pro/ja/guide/referee-watch-app/" />
+  <meta property="og:image" content="https://kkt6394.github.io/whistle-pro/og-ja.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://kkt6394.github.io/whistle-pro/icon.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Apple Watch・Galaxy Watchでサッカー審判：アプリの選び方と使い方", "inLanguage": "ja", "dateModified": "2026-12-03", "mainEntityOfPage": "https://kkt6394.github.io/whistle-pro/ja/guide/referee-watch-app/", "author": {"@type": "Organization", "name": "Aiden Studio"}, "publisher": {"@type": "Organization", "name": "Whistle PRO"}, "image": "https://kkt6394.github.io/whistle-pro/ja/guide/referee-watch-app/img/hero-1440.webp"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apple Watch だけで審判はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "ウォッチだけで動くアプリなら、試合中に iPhone は要りません。表の「ウォッチだけで動くか」を見てください。"}}, {"@type": "Question", "name": "Galaxy Watch で使えるアプリはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "Wear OS に対応しているのは、この表では REFSIX と Whistle PRO です。"}}, {"@type": "Question", "name": "無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Whistle PRO は試合タイマーとアディショナルタイム、振動アラートが無料です。記録や報告書は PRO で、最初の1試合は PRO の機能を無料で試せます。他のアプリの無料範囲は表のとおりです。"}}]}]}</script>
+  <style>
+    /* DESIGN.md 토큰: 경기장 검정·카드 차콜·칩 그라파이트·형광 조끼 라임. 그림자·그라데이션 없이 바탕 세 단계 */
+    :root { --lime: #C6FF3D; --bg: #000; --panel: #1C1C1E; --chip: #2C2C2E; --text: #fff; --soft: #d1d1d6; --muted: #8E8E93;
+      --round: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color-scheme: dark; scroll-padding-top: 76px; }
+    body { overflow-wrap: break-word; font-family: -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85; font-size: 16.5px; -webkit-text-size-adjust: 100%; }
+    ::selection { background: var(--lime); color: #000; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+    a { color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* 위 띠: 로고 + 스토어 버튼 (스크롤해도 남는다) */
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--chip); }
+    .bar div { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; }
+    .bar img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand { color: var(--text); font: 900 17px/1 var(--round); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--lime); }
+    .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--lime); color: #000;
+      font: 800 14px/1 var(--round); text-decoration: none; white-space: nowrap; }
+    .pill:hover, .btn:hover { opacity: .86; }
+
+    /* 머리: 가로 그림 → 제목 → 라임 막대 → 날짜·읽는 시간 */
+    /* 사이트 첫 페이지 그림(og-<언어>.png)과 같은 구도: 왼쪽 어두운 자리에 제목, 오른쪽에 워치 둘 */
+    .hero { max-width: 920px; margin: 20px auto 34px; padding: 0 20px; position: relative; }
+    .hero img { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--panel); }
+    .hero .head { position: absolute; left: calc(20px + 5.5%); top: 50%; transform: translateY(-50%); width: 45%; }
+    .hero h1 { margin: 0; font-size: clamp(22px, 3.3vw, 33px); line-height: 1.34; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    .hero .meta { margin: 0; color: #c7c7cc; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--round); text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(27px, 5.6vw, 40px); font-weight: 900; line-height: 1.32; letter-spacing: -0.01em; margin: 30px 0 0; }
+    .rule { width: 44px; height: 6px; border-radius: 3px; background: var(--lime); margin: 18px 0 14px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
+    .meta span + span::before { content: "·"; margin: 0 8px; }
+
+    h2 { font-size: clamp(21px, 4.2vw, 26px); font-weight: 900; line-height: 1.4; margin: 60px 0 16px; }
+    p, ul, ol, blockquote, .table, figure { margin: 0 0 18px; }
+    article p, article li { color: var(--soft); }
+    article strong { color: var(--text); }
+    .lead { font-size: 18px; line-height: 1.8; color: var(--text); }
+    ul { padding-left: 1.3em; }
+    ul li { margin-bottom: 8px; padding-left: 2px; }
+    ul li::marker { color: var(--lime); }
+    /* 번호 목록: 전광판 숫자처럼 크고 굵은 라임 숫자 */
+    ol { list-style: none; counter-reset: n; }
+    ol li { counter-increment: n; position: relative; padding: 14px 0 14px 52px; border-top: 1px solid var(--chip); }
+    ol li:last-child { border-bottom: 1px solid var(--chip); }
+    ol li::before { content: counter(n); position: absolute; left: 2px; top: 9px; color: var(--lime);
+      font: 900 30px/1.3 var(--round); font-variant-numeric: tabular-nums; }
+    blockquote { background: var(--panel); border-radius: 22px; padding: 16px 20px; }
+    blockquote p { margin: 0; color: var(--text); }
+    blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+    .table { overflow-x: auto; border-radius: 22px; background: var(--panel); scrollbar-color: var(--chip) transparent; }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--chip); min-width: 96px; }
+    th { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--chip); border-bottom: 0; }
+    td { color: var(--soft); }
+    td:first-child, th:first-child { position: sticky; left: 0; min-width: 118px; }
+    td:first-child { color: var(--text); font-weight: 800; background: var(--panel); }
+    tr:last-child td { border-bottom: 0; }
+
+    figure { margin-top: 24px; margin-bottom: 28px; }
+    .shots { display: flex; gap: 10px; justify-content: center; }
+    .shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 300px; height: auto; border-radius: 22px; background: var(--panel); }
+    .shots.one img { max-width: 320px; }
+    figcaption { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; line-height: 1.6; }
+
+    .qa { border-top: 1px solid var(--chip); padding: 18px 0 2px; }
+    .qa:last-of-type { border-bottom: 1px solid var(--chip); margin-bottom: 18px; }
+    .qa h3 { font-size: 17px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 18px;
+      font: 800 16px/1.2 var(--round); text-decoration: none; background: var(--lime); color: #000; }
+    .btn.plain { background: var(--chip); color: var(--text); }
+    /* 첫 문단 아래: 라임 요약 카드 (DESIGN.md summary-card — 라임 바탕, 검정 글자) */
+    .get { background: var(--lime); color: #000; border-radius: 24px; padding: 18px 20px 20px; margin: 26px 0 8px; }
+    .get p { color: #000; font: 800 17px/1.5 var(--round); margin: 0 0 14px; }
+    .get .btn { background: #000; color: var(--lime); }
+    .get ::selection { background: #000; color: var(--lime); }
+    .get :focus-visible { outline-color: #000; }
+    .try { background: var(--panel); border-radius: 24px; padding: 26px 22px; margin: 64px 0 0; }
+    .try img { width: 56px; height: 56px; border-radius: 13px; display: block; margin-bottom: 14px; }
+    .try h2 { margin: 0 0 8px; }
+    .try p { color: var(--soft); margin-bottom: 18px; }
+    /* 휴대폰: 그 기기의 스토어 버튼만 (아래 스크립트가 html에 ios/android를 붙인다) */
+    .ios .play, .android .ios { display: none; }
+    footer { border-top: 1px solid var(--chip); margin-top: 64px; padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    footer a { color: var(--soft); text-decoration: none; font-weight: 700; margin: 0 9px; }
+    footer a:hover { color: var(--text); }
+    footer p { margin: 12px 0 0; }
+    @media (max-width: 760px) {
+      .hero .head { position: static; transform: none; width: auto; padding: 0 8px; }
+      .hero h1 { font-size: clamp(26px, 6.4vw, 34px); margin-top: 26px; text-shadow: none; }
+      .hero .meta { margin-bottom: 4px; color: var(--muted); text-shadow: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 0 12px; margin-top: 12px; margin-bottom: 24px; }
+      .hero img { border-radius: 20px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 86% 50%; }
+      .bar .pill.both { display: none; }
+      .btn { flex: 1 1 100%; }
+      ol li { padding-left: 44px; }
+      ol li::before { font-size: 26px; }
+    }
+  </style>
+  <script>(function(){var u=navigator.userAgent;document.documentElement.className=/iPhone|iPad|iPod/.test(u)?"ios":/Android/.test(u)?"android":"";})();</script>
+</head>
+<body>
+<header class="bar"><div>
+  <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="32" height="32" />
+  <a class="brand" href="https://kkt6394.github.io/whistle-pro/ja/">Whistle <em>PRO</em></a>
+  <a class="pill ios" href="https://apps.apple.com/jp/app/id6823503970?pt=128690794&ct=guide-referee-watch-app-bar&mt=8">App Store</a>
+  <a class="pill play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dreferee-watch-app%26utm_content%3Dbar">Google Play</a>
+</div></header>
+<div class="hero"><img src="img/hero-1440.webp" srcset="img/hero-720.webp 720w, img/hero-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 880px" alt="サッカーの審判と、Whistle PRO の試合画面を表示した Apple Watch・Galaxy Watch" width="1440" height="720" fetchpriority="high" /><div class="head"><h1>Apple Watch・Galaxy Watchでサッカー審判：アプリの選び方と使い方</h1><div class="rule"></div><p class="meta"><span>最終確認日：2026年12月3日</span><span>約6分で読めます</span></p></div></div>
+<div class="wrap">
+  <article>
+<p class="lead">スマートウォッチを持っているなら、審判用のアプリを入れるだけで、試合時間・アディショナルタイム・得点や警告の記録を手首でまとめて扱えます。この記事では、アプリを選ぶときに見るポイントと、日本のストアで見つかる審判向けアプリの違い、実際の使い方をまとめます。</p>
+<div class="get">
+  <p>Whistle PRO — タイマーは無料。最初の1試合は PRO の機能がすべて無料</p>
+  <div class="cta">
+    <a class="btn ios" href="https://apps.apple.com/jp/app/id6823503970?pt=128690794&ct=guide-referee-watch-app-top&mt=8">App Storeからダウンロード</a>
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dreferee-watch-app%26utm_content%3Dtop">Google Playで手に入れよう</a>
+  </div>
+</div>
+<h2>選ぶときに見る5つのポイント</h2>
+<ol><li><strong>自分のウォッチに対応しているか。</strong> Apple Watch 専用のアプリが多く、Galaxy Watch などの Wear OS に対応したものは限られます。</li><li><strong>試合中にスマートフォンが要らないか。</strong> ウォッチだけで動くアプリなら、スマートフォンはバッグに入れたままにできます。</li><li><strong>日本語で使えるか。</strong> 走りながら一瞬で読むものなので、表示の言語は大事です。</li><li><strong>無料でどこまで使えるか。</strong> タイマーは無料で記録は有料、時間制限つきで無料、など形はさまざまです。</li><li><strong>試合中の操作方法。</strong> 画面のタップだけか、クラウンなどで画面を見ずに操作できるか。</li></ol>
+<h2>日本の App Store で見つかる審判向けアプリ</h2>
+<div class="table"><table><thead><tr><th>アプリ</th><th>対応</th><th>ウォッチだけで動くか</th><th>日本語</th><th>価格（日本の App Store）</th><th>最終更新</th></tr></thead><tbody><tr><td>Whistle PRO</td><td>Apple Watch＋iPhone、Wear OS＋Android</td><td>動く</td><td>あり</td><td>タイマーは無料。PRO は月額 ¥500・年額 ¥3,600（7日間無料トライアル）、買い切り ¥14,400。最初の1試合は PRO の機能がすべて無料</td><td>2026年11月</td></tr><tr><td>REFSIX</td><td>Apple Watch、Wear OS、Garmin</td><td>動く</td><td>あり</td><td>無料版あり。アプリ内購入は PLUS ¥500、PRO ¥1,050／¥10,000（期間はストアに表記なし）</td><td>2026年10月</td></tr><tr><td>SFRef サッカー審判</td><td>Apple Watch</td><td>動く</td><td>あり（ストアの言語一覧）</td><td>無料（制限あり）。アプリ内購入 ¥600／¥1,100</td><td>2024年1月</td></tr><tr><td>審判用具</td><td>iPhone（ウォッチ対応の記載なし）</td><td>―</td><td>あり</td><td>無料（広告非表示 ¥500 など）</td><td>2026年3月</td></tr><tr><td>サッカー審判タイマー - RefNote</td><td>iPhone（ウォッチ対応の記載なし）</td><td>―</td><td>あり</td><td>試合履歴3件まで無料。買い切り ¥600</td><td>2026年8月</td></tr></tbody></table></div>
+<p>出典：各アプリの App Store ページ（<a href="https://apps.apple.com/jp/app/refsix-football-referee/id1235649461">REFSIX</a>、<a href="https://apps.apple.com/jp/app/id1163321127">SFRef</a>、<a href="https://apps.apple.com/jp/app/id1624421256">審判用具</a>、<a href="https://apps.apple.com/jp/app/id6794621086">RefNote</a>、<a href="https://apps.apple.com/jp/app/id6823503970">Whistle PRO</a>）と <a href="https://refsix.com/watch-selector">REFSIX の対応ウォッチ案内</a>。確認日は2026年12月3日です。価格や対応機種は変わることがあるので、インストール前にストアで確認してください。</p>
+<p>大まかに分けると、次のようになります。</p>
+<ul><li><strong>スマートフォンをタイマー・笛・カード代わりにしたい</strong>なら、審判用具や RefNote のような iPhone アプリ。</li><li><strong>Garmin のウォッチを使っている</strong>なら、REFSIX が対応を案内しています。</li><li><strong>Apple Watch や Galaxy Watch で、日本語で、ウォッチだけで試合を進めたい</strong>なら、REFSIX か Whistle PRO。Whistle PRO は、Apple Watch では Digital Crown、Galaxy Watch などの Wear OS では戻るボタンやベゼルで、画面を見ずに操作できます（PRO）。</li></ul>
+<h2>Whistle PRO での1試合の流れ</h2>
+<ol><li><strong>試合前：ルールを選ぶ。</strong> FIFA 標準をもとに、試合時間・人数・交代の上限・一時的退場を大会に合わせて変え、プリセットとして保存できます。両チームのユニフォームの色もウォッチで選べます。</li><li><strong>キックオフ：1タップ。</strong> 試合時間が動き始めます。</li><li><strong>プレーが止まったら「中断」、再開したら「再開」。</strong> 中断時間は別に計られ、アディショナルタイムの目安として表示されます。Apple Watch では Digital Crown を時計回りに回すだけで中断／再開ができ、反時計回りでゴール、前後に2回で取り消しです（PRO）。Galaxy Watch などの Wear OS では、戻るボタン、ベゼルやリューズの回転、サイドボタンで同じ操作ができます（PRO）。使えるボタンは機種によって違うので、試合前にアプリの［ボタン・回転の確認］で確かめてください。</li><li><strong>ゴール・警告・退場・交代を記録（PRO）。</strong> チームと背番号つきで、4回のタップで記録できます。2回目の警告は自動で退場になります。一時的退場は、復帰できる時間になると振動で知らせます。</li><li><strong>終了間際とハーフタイムの終わりは振動で。</strong> 画面を見なくても気づけます。</li><li><strong>試合後：スマートフォンで確認（PRO）。</strong> 試合報告書を PDF や画像で共有でき、JFA 審判報告書の様式にも対応しています。走行距離、心拍数、ヒートマップが試合の記録と一緒に残ります。</li></ol>
+<figure><div class="shots"><img src="img/b56bfb45-iphone-1-kickoff.webp" alt="Apple Watch の Whistle PRO 試合画面。試合時間と残り時間、スコアが表示されている" width="640" height="1391" loading="lazy" decoding="async" /><img src="img/a5571fd4-iphone-3-crown.webp" alt="Apple Watch の Digital Crown を回して中断・ゴール・取り消しを操作する説明" width="640" height="1391" loading="lazy" decoding="async" /><img src="img/d1f75456-phone-2-buttons.webp" alt="Galaxy Watch のボタンとベゼルで中断・ゴール・取り消しを操作する説明" width="640" height="1138" loading="lazy" decoding="async" /></div><figcaption>Whistle PRO の試合画面と、画面を見ずに行う操作（Apple Watch は Digital Crown、Galaxy Watch はボタン・ベゼル）</figcaption></figure>
+<figure><div class="shots"><img src="img/1983a817-iphone-4-events.webp" alt="試合後に iPhone で見る試合の記録。ゴール、カード、交代が時系列で並ぶ" width="640" height="1391" loading="lazy" decoding="async" /><img src="img/6607734f-iphone-2-report.webp" alt="試合報告書を PDF で書き出す画面" width="640" height="1391" loading="lazy" decoding="async" /></div><figcaption>試合後はスマートフォンで記録を確認し、試合報告書を PDF で共有できます（PRO）</figcaption></figure>
+<p>試合タイマー、アディショナルタイム、振動アラート、ルールのプリセット、PK戦、スコアは無料です。PRO を使ったことがなければ、最初の1試合は PRO の機能がすべて無料で開きます。</p>
+<h2>公式戦で使う前に</h2>
+<p>サッカー競技規則 第5条「主審の用具」は、基本的な用具として「時計」を挙げ、通信用具やフィットネスモニタリング機器、ボディーカメラを除く「その他の電子機器」は使用できないとしています（<a href="https://www.jfa.jp/laws/soccer/2026_27/">サッカー競技規則2026/27・日本サッカー協会</a>）。スマートウォッチについての明確な記載はないため、公式戦で使う前に大会の規定や所属の協会・審判委員会に確認してください。</p>
+<p>また、電池切れや故障に備えて、反対の腕に普通の時計を1つ着けておくと安心です（<a href="https://kkt6394.github.io/whistle-pro/ja/guide/two-watches/">時計を2つ着ける理由はこちら</a>）。</p>
+<h2>よくある質問</h2>
+<div class="qa"><h3>Apple Watch だけで審判はできますか？</h3><p>ウォッチだけで動くアプリなら、試合中に iPhone は要りません。表の「ウォッチだけで動くか」を見てください。</p></div>
+<div class="qa"><h3>Galaxy Watch で使えるアプリはありますか？</h3><p>Wear OS に対応しているのは、この表では REFSIX と Whistle PRO です。</p></div>
+<div class="qa"><h3>無料で使えますか？</h3><p>Whistle PRO は試合タイマーとアディショナルタイム、振動アラートが無料です。記録や報告書は PRO で、最初の1試合は PRO の機能を無料で試せます。他のアプリの無料範囲は表のとおりです。</p></div>
+  </article>
+  <div class="try">
+    <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="56" height="56" />
+    <h2>Whistle PRO を試す</h2>
+    <p>Apple Watch と Wear OS（Galaxy Watch など）に対応した、サッカー審判のための試合タイマーです。試合タイマー・アディショナルタイム・振動アラートは無料で使えます。</p>
+    <div class="cta">
+      <a class="btn ios" href="https://apps.apple.com/jp/app/id6823503970?pt=128690794&ct=guide-referee-watch-app-end&mt=8">App Storeからダウンロード</a>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dreferee-watch-app%26utm_content%3Dend">Google Playで手に入れよう</a>
+      <a class="btn plain" href="https://kkt6394.github.io/whistle-pro/ja/">Whistle PROの紹介</a>
+    </div>
+  </div>
+  <footer>
+    <a href="https://kkt6394.github.io/whistle-pro/ja/">Whistle PROの紹介</a><a href="https://kkt6394.github.io/whistle-pro/privacy-ja.html">プライバシーポリシー</a><a href="https://kkt6394.github.io/whistle-pro/support-ja.html">サポート</a>
+    <p>© Aiden Studio</p>
+  </footer>
+</div>
+</body>
+</html>
