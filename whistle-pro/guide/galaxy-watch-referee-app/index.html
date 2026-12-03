@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- 생성 파일: newproject docs/growth/articles/en-galaxy-watch-referee-app.md 을 고친 뒤 docs/release/og/make_guide_pages.py로 다시 만든다. 직접 고치지 말 것. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Referee app for Galaxy Watch and Wear OS: run a soccer match from your wrist | Whistle PRO</title>
+  <meta name="description" content="Soccer referee apps for Samsung Galaxy Watch and other Wear OS watches: which watches work, what the apps on Google Play offer, and how to run a match with buttons and the bezel instead of the touchscreen." />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href="https://kkt6394.github.io/whistle-pro/guide/galaxy-watch-referee-app/" />
+  <link rel="alternate" hreflang="en" href="https://kkt6394.github.io/whistle-pro/guide/galaxy-watch-referee-app/" />
+  <meta property="og:title" content="Referee app for Galaxy Watch and Wear OS: run a soccer match from your wrist" />
+  <meta property="og:description" content="Soccer referee apps for Samsung Galaxy Watch and other Wear OS watches: which watches work, what the apps on Google Play offer, and how to run a match with buttons and the bezel instead of the touchscreen." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kkt6394.github.io/whistle-pro/guide/galaxy-watch-referee-app/" />
+  <meta property="og:image" content="https://kkt6394.github.io/whistle-pro/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://kkt6394.github.io/whistle-pro/icon.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Referee app for Galaxy Watch and Wear OS: run a soccer match from your wrist", "inLanguage": "en", "dateModified": "2026-12-03", "mainEntityOfPage": "https://kkt6394.github.io/whistle-pro/guide/galaxy-watch-referee-app/", "author": {"@type": "Organization", "name": "Aiden Studio"}, "publisher": {"@type": "Organization", "name": "Whistle PRO"}, "image": "https://kkt6394.github.io/whistle-pro/guide/galaxy-watch-referee-app/img/hero-1440.webp"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a referee app for Samsung Galaxy Watch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the Galaxy Watch4 and later, which run Wear OS, you can install referee apps from Google Play, including REFSIX, Whistle PRO and Pitchwarden."}}, {"@type": "Question", "name": "Do I need my phone during the match?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Whistle PRO, REFSIX or Pitchwarden: their listings say the watch works on its own during the match. You use the phone afterwards for the report."}}, {"@type": "Question", "name": "Can I stop the clock with a button instead of the screen?", "acceptedAnswer": {"@type": "Answer", "text": "With Whistle PRO, yes (PRO): the Back button, the bezel or crown, or the side button, depending on what your watch supports. Check it on your watch before the match."}}, {"@type": "Question", "name": "Are smartwatches allowed in official matches?", "acceptedAnswer": {"@type": "Answer", "text": "Law 5 requires a watch and prohibits \"any other electronic equipment\" apart from communication devices, fitness monitoring equipment and approved body cameras. Smartwatches aren't named either way, so ask your competition or association (IFAB Law 5). A plain watch on the other wrist is a sensible backup in any case."}}]}]}</script>
+  <style>
+    /* DESIGN.md 토큰: 경기장 검정·카드 차콜·칩 그라파이트·형광 조끼 라임. 그림자·그라데이션 없이 바탕 세 단계 */
+    :root { --lime: #C6FF3D; --bg: #000; --panel: #1C1C1E; --chip: #2C2C2E; --text: #fff; --soft: #d1d1d6; --muted: #8E8E93;
+      --round: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color-scheme: dark; scroll-padding-top: 76px; }
+    body { overflow-wrap: break-word; font-family: -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85; font-size: 16.5px; -webkit-text-size-adjust: 100%; }
+    ::selection { background: var(--lime); color: #000; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+    a { color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* 위 띠: 로고 + 스토어 버튼 (스크롤해도 남는다) */
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--chip); }
+    .bar div { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; }
+    .bar img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand { color: var(--text); font: 900 17px/1 var(--round); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--lime); }
+    .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--lime); color: #000;
+      font: 800 14px/1 var(--round); text-decoration: none; white-space: nowrap; }
+    .pill:hover, .btn:hover { opacity: .86; }
+
+    /* 머리: 가로 그림 → 제목 → 라임 막대 → 날짜·읽는 시간 */
+    /* 사이트 첫 페이지 그림(og-<언어>.png)과 같은 구도: 왼쪽 어두운 자리에 제목, 오른쪽에 워치 둘 */
+    .hero { max-width: 920px; margin: 20px auto 34px; padding: 0 20px; position: relative; }
+    .hero img { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--panel); }
+    .hero .head { position: absolute; left: calc(20px + 5.5%); top: 50%; transform: translateY(-50%); width: 45%; }
+    .hero h1 { margin: 0; font-size: clamp(22px, 3.3vw, 33px); line-height: 1.34; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    .hero .meta { margin: 0; color: #c7c7cc; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--round); text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(27px, 5.6vw, 40px); font-weight: 900; line-height: 1.32; letter-spacing: -0.01em; margin: 30px 0 0; }
+    .rule { width: 44px; height: 6px; border-radius: 3px; background: var(--lime); margin: 18px 0 14px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
+    .meta span + span::before { content: "·"; margin: 0 8px; }
+
+    h2 { font-size: clamp(21px, 4.2vw, 26px); font-weight: 900; line-height: 1.4; margin: 60px 0 16px; }
+    p, ul, ol, blockquote, .table, figure { margin: 0 0 18px; }
+    article p, article li { color: var(--soft); }
+    article strong { color: var(--text); }
+    .lead { font-size: 18px; line-height: 1.8; color: var(--text); }
+    ul { padding-left: 1.3em; }
+    ul li { margin-bottom: 8px; padding-left: 2px; }
+    ul li::marker { color: var(--lime); }
+    /* 번호 목록: 전광판 숫자처럼 크고 굵은 라임 숫자 */
+    ol { list-style: none; counter-reset: n; }
+    ol li { counter-increment: n; position: relative; padding: 14px 0 14px 52px; border-top: 1px solid var(--chip); }
+    ol li:last-child { border-bottom: 1px solid var(--chip); }
+    ol li::before { content: counter(n); position: absolute; left: 2px; top: 9px; color: var(--lime);
+      font: 900 30px/1.3 var(--round); font-variant-numeric: tabular-nums; }
+    blockquote { background: var(--panel); border-radius: 22px; padding: 16px 20px; }
+    blockquote p { margin: 0; color: var(--text); }
+    blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+    .table { overflow-x: auto; border-radius: 22px; background: var(--panel); scrollbar-color: var(--chip) transparent; }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--chip); min-width: 96px; }
+    th { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--chip); border-bottom: 0; }
+    td { color: var(--soft); }
+    td:first-child, th:first-child { position: sticky; left: 0; min-width: 118px; }
+    td:first-child { color: var(--text); font-weight: 800; background: var(--panel); }
+    tr:last-child td { border-bottom: 0; }
+
+    figure { margin-top: 24px; margin-bottom: 28px; }
+    .shots { display: flex; gap: 10px; justify-content: center; }
+    .shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 300px; height: auto; border-radius: 22px; background: var(--panel); }
+    .shots.one img { max-width: 320px; }
+    figcaption { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; line-height: 1.6; }
+
+    .qa { border-top: 1px solid var(--chip); padding: 18px 0 2px; }
+    .qa:last-of-type { border-bottom: 1px solid var(--chip); margin-bottom: 18px; }
+    .qa h3 { font-size: 17px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 18px;
+      font: 800 16px/1.2 var(--round); text-decoration: none; background: var(--lime); color: #000; }
+    .btn.plain { background: var(--chip); color: var(--text); }
+    /* 첫 문단 아래: 라임 요약 카드 (DESIGN.md summary-card — 라임 바탕, 검정 글자) */
+    .get { background: var(--lime); color: #000; border-radius: 24px; padding: 18px 20px 20px; margin: 26px 0 8px; }
+    .get p { color: #000; font: 800 17px/1.5 var(--round); margin: 0 0 14px; }
+    .get .btn { background: #000; color: var(--lime); }
+    .get ::selection { background: #000; color: var(--lime); }
+    .get :focus-visible { outline-color: #000; }
+    .try { background: var(--panel); border-radius: 24px; padding: 26px 22px; margin: 64px 0 0; }
+    .try img { width: 56px; height: 56px; border-radius: 13px; display: block; margin-bottom: 14px; }
+    .try h2 { margin: 0 0 8px; }
+    .try p { color: var(--soft); margin-bottom: 18px; }
+    /* 휴대폰: 그 기기의 스토어 버튼만 (아래 스크립트가 html에 ios/android를 붙인다) */
+    .ios .play, .android .ios { display: none; }
+    footer { border-top: 1px solid var(--chip); margin-top: 64px; padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    footer a { color: var(--soft); text-decoration: none; font-weight: 700; margin: 0 9px; }
+    footer a:hover { color: var(--text); }
+    footer p { margin: 12px 0 0; }
+    @media (max-width: 760px) {
+      .hero .head { position: static; transform: none; width: auto; padding: 0 8px; }
+      .hero h1 { font-size: clamp(26px, 6.4vw, 34px); margin-top: 26px; text-shadow: none; }
+      .hero .meta { margin-bottom: 4px; color: var(--muted); text-shadow: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 0 12px; margin-top: 12px; margin-bottom: 24px; }
+      .hero img { border-radius: 20px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 86% 50%; }
+      .bar .pill.both { display: none; }
+      .btn { flex: 1 1 100%; }
+      ol li { padding-left: 44px; }
+      ol li::before { font-size: 26px; }
+    }
+  </style>
+  <script>(function(){var u=navigator.userAgent;document.documentElement.className=/iPhone|iPad|iPod/.test(u)?"ios":/Android/.test(u)?"android":"";})();</script>
+</head>
+<body>
+<header class="bar"><div>
+  <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="32" height="32" />
+  <a class="brand" href="https://kkt6394.github.io/whistle-pro/">Whistle <em>PRO</em></a>
+  <a class="pill ios" href="https://apps.apple.com/us/app/id6823503970?pt=128690794&ct=guide-galaxy-watch-referee-app-bar&mt=8">App Store</a>
+  <a class="pill play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dgalaxy-watch-referee-app%26utm_content%3Dbar">Google Play</a>
+</div></header>
+<div class="hero"><img src="img/hero-1440.webp" srcset="img/hero-720.webp 720w, img/hero-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 880px" alt="A soccer referee, with the Whistle PRO match screen on an Apple Watch and a Galaxy Watch" width="1440" height="720" fetchpriority="high" /><div class="head"><h1>Referee app for Galaxy Watch and Wear OS: run a soccer match from your wrist</h1><div class="rule"></div><p class="meta"><span>Last checked: 3 December 2026</span><span>5 min read</span></p></div></div>
+<div class="wrap">
+  <article>
+<p class="lead">Most referee watch apps are written for Apple Watch. If you wear a Samsung Galaxy Watch, a Pixel Watch or another Wear OS watch, the choice is smaller, but there are apps that keep match time, count added time and record goals and cards on your wrist. This guide covers which watches work, how the apps on Google Play compare, and how to control a match with buttons and the bezel instead of a wet touchscreen.</p>
+<div class="get">
+  <p>Whistle PRO — The timer is free. Your first match gets all of PRO, free</p>
+  <div class="cta">
+    <a class="btn ios" href="https://apps.apple.com/us/app/id6823503970?pt=128690794&ct=guide-galaxy-watch-referee-app-top&mt=8">Download on the App Store</a>
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dgalaxy-watch-referee-app%26utm_content%3Dtop">Get it on Google Play</a>
+  </div>
+</div>
+<h2>Which watches work</h2>
+<p>Referee apps from Google Play need Wear OS. In Samsung's range that means the Galaxy Watch4 and later; earlier Galaxy Watch models run a different system and can't install them. REFSIX's own guide describes its support as starting with the Galaxy Watch4 (<a href="https://refsix.com/watch-selector">REFSIX watch selector</a>), and Pitchwarden's listing says the same: Wear OS 3 and later, Galaxy Watch4 and later, Pixel Watch and others.</p>
+<p>Wear OS watches pair with Android phones. An Apple Watch needs an iPhone, so the watch you can use follows the phone you have.</p>
+<h2>Wear OS referee apps on Google Play</h2>
+<div class="table"><table><thead><tr><th>App</th><th>Watches</th><th>Works without the phone</th><th>Control without the touchscreen</th><th>Sin bins</th><th>Report</th><th>Price (US Google Play)</th><th>Last update</th></tr></thead><tbody><tr><td>Whistle PRO</td><td>Wear OS, Apple Watch</td><td>Yes</td><td>Back button, bezel or crown rotation, or side button: pause/resume, goal, undo (PRO)</td><td>Yes</td><td>PDF or image from the phone</td><td>Timer, added time and haptic alerts free. PRO US$2.99/month or US$19.99/year with a 7-day trial, or US$79.99 one-time. First match: all of PRO</td><td>November 2026</td></tr><tr><td>REFSIX</td><td>Wear OS, Apple Watch, Garmin</td><td>Yes</td><td>Not listed</td><td>Yes</td><td>Viewed on the phone</td><td>Free, with in-app purchases (PLUS and PRO)</td><td>October 2026</td></tr><tr><td>Referee Watch – Pitchwarden</td><td>Wear OS 3 and later</td><td>Yes</td><td>Not listed (double-tap on the clock, also with the screen locked)</td><td>Yes, several at once</td><td>PDF, image or text</td><td>US$3.79 once, no subscription</td><td>November 2026</td></tr><tr><td>RefWatch</td><td>Wear OS</td><td>Asks you to install its phone companion</td><td>Not listed</td><td>Not listed</td><td>Not listed</td><td>Free</td><td>October 2026</td></tr></tbody></table></div>
+<p>Sources: the Google Play listings for <a href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro">Whistle PRO</a>, <a href="https://play.google.com/store/apps/details?id=co.refsix">REFSIX</a>, <a href="https://play.google.com/store/apps/details?id=com.coffeepot.pitchwarden">Pitchwarden</a> and <a href="https://play.google.com/store/apps/details?id=com.databelay.refwatch">RefWatch</a>, plus REFSIX's App Store listing for sin bins and phone-free use. "Not listed" means the app's listing doesn't mention it. Pitchwarden's listing says its screens are in English only. Checked on 3 December 2026; prices and features change, so check the store before you install.</p>
+<p>In short:</p>
+<ul><li><strong>You also want Garmin or the widest watch support:</strong> REFSIX.</li><li><strong>You want to pay once and keep it simple:</strong> Pitchwarden is a single purchase with no subscription.</li><li><strong>You want to pause and restart without looking at the screen:</strong> Whistle PRO is the only one of the four whose listing describes control from the Back button, bezel, crown or side button.</li><li><strong>You want a report to send:</strong> Whistle PRO and Pitchwarden list PDF export.</li></ul>
+<h2>Buttons and bezel instead of the touchscreen</h2>
+<p>A touchscreen is hard to hit at a sprint, and rain or sweat makes it worse. Whistle PRO lets you pick one physical control before the match and use it for the three things you do most (PRO):</p>
+<ul><li><strong>Button (Back button or side button):</strong> press once to pause or resume, twice for a goal, three times to undo.</li><li><strong>Rotation (bezel or crown):</strong> turn clockwise to pause or resume, anticlockwise for a goal, and back and forth twice to undo.</li></ul>
+<p>Which controls an app can use depends on the watch model and on its settings. On a Galaxy Watch, for example, the Back button only reaches the app if its short press is left on the default rather than changed to "Show recent apps". So check your own watch before a match: open New match &gt; Buttons &amp; rotation &gt; Check buttons &amp; rotation, and the app will tell you which controls work and let you practise the three actions.</p>
+<figure><div class="shots"><img src="img/46451d97-phone-2-buttons.webp" alt="Using the buttons and bezel on a Galaxy Watch to pause, add a goal or undo" width="640" height="1138" loading="lazy" decoding="async" /><img src="img/41c88430-phone-1-kickoff.webp" alt="The Whistle PRO match screen, showing match time, time remaining and the score" width="640" height="1138" loading="lazy" decoding="async" /></div><figcaption>Whistle PRO on a Galaxy Watch: pause, goal and undo from the buttons or bezel (PRO)</figcaption></figure>
+<h2>A match with Whistle PRO on a Galaxy Watch</h2>
+<ol><li><strong>Before the match: pick the rules.</strong> Start from the FIFA standard and change match length, squad size, substitution limits and sin bins to fit the competition, then save it as a preset. You can also pick both teams' shirt colours on the watch.</li><li><strong>Kick-off: one tap.</strong> The match clock starts.</li><li><strong>When play stops, pause; when it restarts, resume.</strong> The stopped time is counted on its own and shown as suggested added time, so there is nothing to subtract. With PRO you can do this from the button or bezel.</li><li><strong>Log goals, cautions, sendings-off and substitutions (PRO).</strong> Each one is saved with team and shirt number, and a second caution becomes a sending-off automatically. A sin-binned player's return is signalled with a buzz.</li><li><strong>The end of the half and the end of half-time arrive as a buzz</strong> on your wrist.</li><li><strong>After the match: open the phone app (PRO).</strong> It has the match report as a PDF or image, your heart rate, distance and a heatmap.</li></ol>
+<figure><div class="shots"><img src="img/3d2f261e-phone-3-events.webp" alt="The match record on the phone after the match: goals, cards and substitutions in order" width="640" height="1138" loading="lazy" decoding="async" /><img src="img/11694002-phone-7-report.webp" alt="Exporting the match report as a PDF" width="640" height="1138" loading="lazy" decoding="async" /></div><figcaption>After the match, the record and the match report are on your phone (PRO)</figcaption></figure>
+<p>The timer, added time, haptic alerts, rule presets, shoot-outs and the score are free. If you have never used PRO, your first match opens everything in PRO for free.</p>
+<p>On Apple Watch instead? See <a href="https://kkt6394.github.io/whistle-pro/guide/apple-watch-referee-apps/">Apple Watch apps for soccer referees: how to choose</a>.</p>
+<h2>Frequently asked questions</h2>
+<div class="qa"><h3>Is there a referee app for Samsung Galaxy Watch?</h3><p>Yes. On the Galaxy Watch4 and later, which run Wear OS, you can install referee apps from Google Play, including REFSIX, Whistle PRO and Pitchwarden.</p></div>
+<div class="qa"><h3>Do I need my phone during the match?</h3><p>Not with Whistle PRO, REFSIX or Pitchwarden: their listings say the watch works on its own during the match. You use the phone afterwards for the report.</p></div>
+<div class="qa"><h3>Can I stop the clock with a button instead of the screen?</h3><p>With Whistle PRO, yes (PRO): the Back button, the bezel or crown, or the side button, depending on what your watch supports. Check it on your watch before the match.</p></div>
+<div class="qa"><h3>Are smartwatches allowed in official matches?</h3><p>Law 5 requires a watch and prohibits "any other electronic equipment" apart from communication devices, fitness monitoring equipment and approved body cameras. Smartwatches aren't named either way, so ask your competition or association (<a href="https://www.theifab.com/laws/latest/the-referee/">IFAB Law 5</a>). A plain watch on the other wrist is a sensible backup in any case.</p></div>
+  </article>
+  <div class="try">
+    <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="56" height="56" />
+    <h2>Try Whistle PRO</h2>
+    <p>A match timer for soccer referees on Apple Watch and Wear OS (Galaxy Watch and others). The timer, added time and haptic alerts are free.</p>
+    <div class="cta">
+      <a class="btn ios" href="https://apps.apple.com/us/app/id6823503970?pt=128690794&ct=guide-galaxy-watch-referee-app-end&mt=8">Download on the App Store</a>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dgalaxy-watch-referee-app%26utm_content%3Dend">Get it on Google Play</a>
+      <a class="btn plain" href="https://kkt6394.github.io/whistle-pro/">About Whistle PRO</a>
+    </div>
+  </div>
+  <footer>
+    <a href="https://kkt6394.github.io/whistle-pro/">About Whistle PRO</a><a href="https://kkt6394.github.io/whistle-pro/privacy-en.html">Privacy Policy</a><a href="https://kkt6394.github.io/whistle-pro/support-en.html">Support</a>
+    <p>© Aiden Studio</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- 생성 파일: newproject docs/growth/articles/de-galaxy-watch.md 을 고친 뒤 docs/release/og/make_guide_pages.py로 다시 만든다. 직접 고치지 말 것. -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Schiedsrichter-App für Galaxy Watch und Wear OS | Whistle PRO</title>
+  <meta name="description" content="Schiedsrichter-Apps für die Samsung Galaxy Watch und andere Wear-OS-Uhren: welche Uhren passen, was die Apps bei Google Play bieten und wie du ein Spiel mit Tasten und Lünette statt Touchscreen leitest." />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href="https://kkt6394.github.io/whistle-pro/de/guide/schiedsrichter-app-galaxy-watch/" />
+  <link rel="alternate" hreflang="de" href="https://kkt6394.github.io/whistle-pro/de/guide/schiedsrichter-app-galaxy-watch/" />
+  <meta property="og:title" content="Schiedsrichter-App für Galaxy Watch und Wear OS" />
+  <meta property="og:description" content="Schiedsrichter-Apps für die Samsung Galaxy Watch und andere Wear-OS-Uhren: welche Uhren passen, was die Apps bei Google Play bieten und wie du ein Spiel mit Tasten und Lünette statt Touchscreen leitest." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kkt6394.github.io/whistle-pro/de/guide/schiedsrichter-app-galaxy-watch/" />
+  <meta property="og:image" content="https://kkt6394.github.io/whistle-pro/og-de.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://kkt6394.github.io/whistle-pro/icon.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Schiedsrichter-App für Galaxy Watch und Wear OS", "inLanguage": "de", "dateModified": "2026-12-03", "mainEntityOfPage": "https://kkt6394.github.io/whistle-pro/de/guide/schiedsrichter-app-galaxy-watch/", "author": {"@type": "Organization", "name": "Aiden Studio"}, "publisher": {"@type": "Organization", "name": "Whistle PRO"}, "image": "https://kkt6394.github.io/whistle-pro/de/guide/schiedsrichter-app-galaxy-watch/img/hero-1440.webp"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gibt es eine Schiedsrichter-App für die Samsung Galaxy Watch?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Auf der Galaxy Watch4 und neuer, die mit Wear OS laufen, kannst du Schiedsrichter-Apps aus Google Play installieren, zum Beispiel REFSIX, Whistle PRO und Pitchwarden."}}, {"@type": "Question", "name": "Brauche ich während des Spiels mein Handy?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Whistle PRO, REFSIX und Pitchwarden nicht: Laut ihren Einträgen läuft die Uhr im Spiel eigenständig. Das Handy brauchst du danach für den Bericht."}}, {"@type": "Question", "name": "Kann ich die Uhr mit einer Taste statt über den Bildschirm anhalten?", "acceptedAnswer": {"@type": "Answer", "text": "Mit Whistle PRO ja (PRO): über die Zurück-Taste, die Lünette oder Krone oder die Seitentaste, je nachdem, was deine Uhr unterstützt. Teste es vor dem Spiel auf deiner Uhr."}}, {"@type": "Question", "name": "Darf ich in offiziellen Spielen eine Smartwatch tragen?", "acceptedAnswer": {"@type": "Answer", "text": "Regel 5 schreibt eine Uhr vor und verbietet andere elektronische Geräte, ausgenommen Kommunikationsmittel, Geräte zur Leistungsüberwachung und zugelassene Bodycams. Smartwatches werden nicht ausdrücklich genannt. Frag deshalb bei deinem Wettbewerb oder Verband nach (IFAB, Regel 5). Eine einfache Uhr am anderen Handgelenk ist in jedem Fall eine sinnvolle Reserve."}}]}]}</script>
+  <style>
+    /* DESIGN.md 토큰: 경기장 검정·카드 차콜·칩 그라파이트·형광 조끼 라임. 그림자·그라데이션 없이 바탕 세 단계 */
+    :root { --lime: #C6FF3D; --bg: #000; --panel: #1C1C1E; --chip: #2C2C2E; --text: #fff; --soft: #d1d1d6; --muted: #8E8E93;
+      --round: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color-scheme: dark; scroll-padding-top: 76px; }
+    body { overflow-wrap: break-word; font-family: -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85; font-size: 16.5px; -webkit-text-size-adjust: 100%; }
+    ::selection { background: var(--lime); color: #000; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+    a { color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* 위 띠: 로고 + 스토어 버튼 (스크롤해도 남는다) */
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--chip); }
+    .bar div { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; }
+    .bar img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand { color: var(--text); font: 900 17px/1 var(--round); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--lime); }
+    .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--lime); color: #000;
+      font: 800 14px/1 var(--round); text-decoration: none; white-space: nowrap; }
+    .pill:hover, .btn:hover { opacity: .86; }
+
+    /* 머리: 가로 그림 → 제목 → 라임 막대 → 날짜·읽는 시간 */
+    /* 사이트 첫 페이지 그림(og-<언어>.png)과 같은 구도: 왼쪽 어두운 자리에 제목, 오른쪽에 워치 둘 */
+    .hero { max-width: 920px; margin: 20px auto 34px; padding: 0 20px; position: relative; }
+    .hero img { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--panel); }
+    .hero .head { position: absolute; left: calc(20px + 5.5%); top: 50%; transform: translateY(-50%); width: 45%; }
+    .hero h1 { margin: 0; font-size: clamp(22px, 3.3vw, 33px); line-height: 1.34; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    .hero .meta { margin: 0; color: #c7c7cc; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--round); text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(27px, 5.6vw, 40px); font-weight: 900; line-height: 1.32; letter-spacing: -0.01em; margin: 30px 0 0; }
+    .rule { width: 44px; height: 6px; border-radius: 3px; background: var(--lime); margin: 18px 0 14px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
+    .meta span + span::before { content: "·"; margin: 0 8px; }
+
+    h2 { font-size: clamp(21px, 4.2vw, 26px); font-weight: 900; line-height: 1.4; margin: 60px 0 16px; }
+    p, ul, ol, blockquote, .table, figure { margin: 0 0 18px; }
+    article p, article li { color: var(--soft); }
+    article strong { color: var(--text); }
+    .lead { font-size: 18px; line-height: 1.8; color: var(--text); }
+    ul { padding-left: 1.3em; }
+    ul li { margin-bottom: 8px; padding-left: 2px; }
+    ul li::marker { color: var(--lime); }
+    /* 번호 목록: 전광판 숫자처럼 크고 굵은 라임 숫자 */
+    ol { list-style: none; counter-reset: n; }
+    ol li { counter-increment: n; position: relative; padding: 14px 0 14px 52px; border-top: 1px solid var(--chip); }
+    ol li:last-child { border-bottom: 1px solid var(--chip); }
+    ol li::before { content: counter(n); position: absolute; left: 2px; top: 9px; color: var(--lime);
+      font: 900 30px/1.3 var(--round); font-variant-numeric: tabular-nums; }
+    blockquote { background: var(--panel); border-radius: 22px; padding: 16px 20px; }
+    blockquote p { margin: 0; color: var(--text); }
+    blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+    .table { overflow-x: auto; border-radius: 22px; background: var(--panel); scrollbar-color: var(--chip) transparent; }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--chip); min-width: 96px; }
+    th { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--chip); border-bottom: 0; }
+    td { color: var(--soft); }
+    td:first-child, th:first-child { position: sticky; left: 0; min-width: 118px; }
+    td:first-child { color: var(--text); font-weight: 800; background: var(--panel); }
+    tr:last-child td { border-bottom: 0; }
+
+    figure { margin-top: 24px; margin-bottom: 28px; }
+    .shots { display: flex; gap: 10px; justify-content: center; }
+    .shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 300px; height: auto; border-radius: 22px; background: var(--panel); }
+    .shots.one img { max-width: 320px; }
+    figcaption { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; line-height: 1.6; }
+
+    .qa { border-top: 1px solid var(--chip); padding: 18px 0 2px; }
+    .qa:last-of-type { border-bottom: 1px solid var(--chip); margin-bottom: 18px; }
+    .qa h3 { font-size: 17px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 18px;
+      font: 800 16px/1.2 var(--round); text-decoration: none; background: var(--lime); color: #000; }
+    .btn.plain { background: var(--chip); color: var(--text); }
+    /* 첫 문단 아래: 라임 요약 카드 (DESIGN.md summary-card — 라임 바탕, 검정 글자) */
+    .get { background: var(--lime); color: #000; border-radius: 24px; padding: 18px 20px 20px; margin: 26px 0 8px; }
+    .get p { color: #000; font: 800 17px/1.5 var(--round); margin: 0 0 14px; }
+    .get .btn { background: #000; color: var(--lime); }
+    .get ::selection { background: #000; color: var(--lime); }
+    .get :focus-visible { outline-color: #000; }
+    .try { background: var(--panel); border-radius: 24px; padding: 26px 22px; margin: 64px 0 0; }
+    .try img { width: 56px; height: 56px; border-radius: 13px; display: block; margin-bottom: 14px; }
+    .try h2 { margin: 0 0 8px; }
+    .try p { color: var(--soft); margin-bottom: 18px; }
+    /* 휴대폰: 그 기기의 스토어 버튼만 (아래 스크립트가 html에 ios/android를 붙인다) */
+    .ios .play, .android .ios { display: none; }
+    footer { border-top: 1px solid var(--chip); margin-top: 64px; padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    footer a { color: var(--soft); text-decoration: none; font-weight: 700; margin: 0 9px; }
+    footer a:hover { color: var(--text); }
+    footer p { margin: 12px 0 0; }
+    @media (max-width: 760px) {
+      .hero .head { position: static; transform: none; width: auto; padding: 0 8px; }
+      .hero h1 { font-size: clamp(26px, 6.4vw, 34px); margin-top: 26px; text-shadow: none; }
+      .hero .meta { margin-bottom: 4px; color: var(--muted); text-shadow: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 0 12px; margin-top: 12px; margin-bottom: 24px; }
+      .hero img { border-radius: 20px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 86% 50%; }
+      .bar .pill.both { display: none; }
+      .btn { flex: 1 1 100%; }
+      ol li { padding-left: 44px; }
+      ol li::before { font-size: 26px; }
+    }
+  </style>
+  <script>(function(){var u=navigator.userAgent;document.documentElement.className=/iPhone|iPad|iPod/.test(u)?"ios":/Android/.test(u)?"android":"";})();</script>
+</head>
+<body>
+<header class="bar"><div>
+  <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="32" height="32" />
+  <a class="brand" href="https://kkt6394.github.io/whistle-pro/de/">Whistle <em>PRO</em></a>
+  <a class="pill ios" href="https://apps.apple.com/de/app/id6823503970?pt=128690794&ct=guide-schiedsrichter-app-galaxy-watch-bar&mt=8">App Store</a>
+  <a class="pill play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dschiedsrichter-app-galaxy-watch%26utm_content%3Dbar">Google Play</a>
+</div></header>
+<div class="hero"><img src="img/hero-1440.webp" srcset="img/hero-720.webp 720w, img/hero-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 880px" alt="Ein Fußballschiedsrichter und der Spielbildschirm von Whistle PRO auf einer Galaxy Watch und einer Apple Watch" width="1440" height="720" fetchpriority="high" /><div class="head"><h1>Schiedsrichter-App für Galaxy Watch und Wear OS</h1><div class="rule"></div><p class="meta"><span>Zuletzt geprüft: 3. Dezember 2026</span><span>5 Min. Lesezeit</span></p></div></div>
+<div class="wrap">
+  <article>
+<p class="lead">Die meisten Schiedsrichter-Apps für die Uhr gibt es nur für die Apple Watch. Wer eine Samsung Galaxy Watch, eine Pixel Watch oder eine andere Wear-OS-Uhr trägt, hat weniger Auswahl. Es gibt aber Apps, die am Handgelenk die Spielzeit messen, die Nachspielzeit mitzählen und Tore und Karten festhalten. Dieser Überblick zeigt, welche Uhren passen, was die Apps bei Google Play bieten und wie du ein Spiel mit Tasten und Lünette statt mit einem nassen Touchscreen leitest.</p>
+<div class="get">
+  <p>Whistle PRO — Der Timer ist kostenlos. Im ersten Spiel ist PRO komplett gratis</p>
+  <div class="cta">
+    <a class="btn ios" href="https://apps.apple.com/de/app/id6823503970?pt=128690794&ct=guide-schiedsrichter-app-galaxy-watch-top&mt=8">Laden im App Store</a>
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dschiedsrichter-app-galaxy-watch%26utm_content%3Dtop">Jetzt bei Google Play</a>
+  </div>
+</div>
+<h2>Welche Uhren passen</h2>
+<p>Schiedsrichter-Apps aus Google Play brauchen Wear OS. Bei Samsung heißt das: Galaxy Watch4 und neuer. Ältere Galaxy-Watch-Modelle laufen mit einem anderen System und können diese Apps nicht installieren. REFSIX nennt in seiner Übersicht die Galaxy Watch4 als Startpunkt (<a href="https://refsix.com/watch-selector">REFSIX-Uhrenübersicht</a>), und Pitchwarden schreibt im Store-Eintrag dasselbe: Wear OS 3 und neuer, Galaxy Watch4 und neuer, Pixel Watch und andere.</p>
+<p>Wear-OS-Uhren werden mit Android-Handys gekoppelt. Eine Apple Watch braucht ein iPhone. Welche Uhr infrage kommt, hängt also von deinem Handy ab.</p>
+<h2>Schiedsrichter-Apps für Wear OS bei Google Play</h2>
+<div class="table"><table><thead><tr><th>App</th><th>Uhren</th><th>Ohne Handy auf dem Platz</th><th>Bedienung ohne Touchscreen</th><th>Zeitstrafen</th><th>Spielbericht</th><th>Preis (Google Play Deutschland)</th><th>Letztes Update</th></tr></thead><tbody><tr><td>Whistle PRO</td><td>Wear OS, Apple Watch</td><td>Ja</td><td>Zurück-Taste, Lünette oder Krone drehen, Seitentaste: Stopp/Weiter, Tor, Rückgängig (PRO)</td><td>Ja</td><td>PDF oder Bild vom Handy</td><td>Timer, Nachspielzeit und Vibrationssignale kostenlos. PRO als Monatsabo (3,19 €) oder Jahresabo mit 7 Tagen Probezeit, oder einmalig 83,99 €. Erstes Spiel: PRO komplett gratis</td><td>November 2026</td></tr><tr><td>REFSIX</td><td>Wear OS, Apple Watch, Garmin</td><td>Ja</td><td>Nicht angegeben</td><td>Ja</td><td>Ansicht auf dem Handy</td><td>Kostenlos, mit In-App-Käufen (PLUS und PRO)</td><td>Oktober 2026</td></tr><tr><td>Schiri-Uhr – Pitchwarden</td><td>Wear OS 3 und neuer</td><td>Ja</td><td>Nicht angegeben (Doppeltipp auf die Spieluhr, auch bei gesperrtem Bildschirm)</td><td>Ja, mehrere gleichzeitig</td><td>PDF, Bild oder Text</td><td>3,99 € einmalig, kein Abo</td><td>November 2026</td></tr><tr><td>RefWatch</td><td>Wear OS</td><td>Bittet darum, die Begleit-App auf dem Handy zu installieren</td><td>Nicht angegeben</td><td>Nicht angegeben</td><td>Nicht angegeben</td><td>Kostenlos</td><td>Oktober 2026</td></tr></tbody></table></div>
+<p>Quellen: die Einträge bei Google Play für <a href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&amp;amp;hl=de">Whistle PRO</a>, <a href="https://play.google.com/store/apps/details?id=co.refsix&amp;amp;hl=de">REFSIX</a>, <a href="https://play.google.com/store/apps/details?id=com.coffeepot.pitchwarden&amp;amp;hl=de">Pitchwarden</a> und <a href="https://play.google.com/store/apps/details?id=com.databelay.refwatch&amp;amp;hl=de">RefWatch</a>, dazu der App-Store-Eintrag von REFSIX für Zeitstrafen und die Nutzung ohne Handy. „Nicht angegeben“ heißt: Im Eintrag der App steht dazu nichts. Laut Eintrag sind die Bildschirme von Pitchwarden auf Englisch. Geprüft am 3. Dezember 2026. Preise und Funktionen ändern sich, schau also vor der Installation in den Store.</p>
+<p>Kurz gesagt:</p>
+<ul><li><strong>Du willst auch Garmin oder die breiteste Uhrenauswahl:</strong> REFSIX.</li><li><strong>Du willst einmal zahlen und es einfach halten:</strong> Pitchwarden kostet einmalig und hat kein Abo.</li><li><strong>Du willst anhalten und fortsetzen, ohne auf die Uhr zu schauen:</strong> Whistle PRO ist die einzige der vier Apps, deren Eintrag die Bedienung über Zurück-Taste, Lünette, Krone oder Seitentaste beschreibt.</li><li><strong>Du willst einen Bericht zum Verschicken:</strong> Whistle PRO und Pitchwarden nennen den PDF-Export.</li><li><strong>Du willst die Uhr auf Deutsch:</strong> Whistle PRO und REFSIX gibt es auf Deutsch.</li></ul>
+<h2>Tasten und Lünette statt Touchscreen</h2>
+<p>Im Sprint trifft man einen Touchscreen schlecht, bei Regen oder Schweiß noch schlechter. In Whistle PRO wählst du vor dem Spiel eine Bedienart und nutzt sie für die drei häufigsten Handgriffe (PRO):</p>
+<ul><li><strong>Taste (Zurück-Taste oder Seitentaste):</strong> einmal drücken für Stopp oder Weiter, zweimal für ein Tor, dreimal für Rückgängig.</li><li><strong>Drehen (Lünette oder Krone):</strong> im Uhrzeigersinn für Stopp oder Weiter, gegen den Uhrzeigersinn für ein Tor, zweimal hin und her für Rückgängig.</li></ul>
+<p>Welche Bedienarten eine App nutzen kann, hängt vom Uhrenmodell und von den Einstellungen der Uhr ab. Bei einer Galaxy Watch kommt die Zurück-Taste zum Beispiel nur dann in der App an, wenn ihr kurzer Druck auf der Standardeinstellung steht und nicht auf „Akt. Apps anzeigen“ umgestellt wurde. Probier es deshalb vor dem Spiel auf deiner eigenen Uhr aus: Unter Neues Spiel &gt; Tasten &amp; Drehen &gt; Tasten &amp; Drehen testen zeigt dir die App, was auf deiner Uhr funktioniert, und du kannst die drei Handgriffe üben.</p>
+<figure><div class="shots"><img src="img/b970d1e3-phone-2-buttons.webp" alt="Tasten und Lünette einer Galaxy Watch für Stopp, Tor und Rückgängig" width="640" height="1138" loading="lazy" decoding="async" /><img src="img/88e73a2a-phone-1-kickoff.webp" alt="Der Spielbildschirm von Whistle PRO mit Spielzeit, Restzeit und Spielstand" width="640" height="1138" loading="lazy" decoding="async" /></div><figcaption>Whistle PRO auf der Galaxy Watch: Stopp, Tor und Rückgängig über Tasten oder Lünette (PRO)</figcaption></figure>
+<h2>Ein Spiel mit Whistle PRO auf der Galaxy Watch</h2>
+<ol><li><strong>Vor dem Spiel: Regeln wählen.</strong> Ausgehend vom FIFA-Standard passt du Spieldauer, Spielerzahl, Wechselkontingent und Zeitstrafen an den Wettbewerb an und speicherst das als Vorlage. Die Trikotfarben beider Teams wählst du auf der Uhr.</li><li><strong>Anstoß: ein Tipp.</strong> Die Spieluhr läuft.</li><li><strong>Spiel unterbrochen: Stopp. Spiel läuft wieder: Weiter.</strong> Die unterbrochene Zeit wird getrennt gezählt und als Vorschlag für die Nachspielzeit angezeigt. Du musst nichts ausrechnen. Mit PRO geht das über Taste oder Lünette.</li><li><strong>Tore, Verwarnungen, Feldverweise und Auswechslungen festhalten (PRO).</strong> Jedes Ereignis wird mit Team und Rückennummer gespeichert, die zweite Verwarnung wird automatisch zum Feldverweis. Wenn eine Zeitstrafe abgelaufen ist, vibriert die Uhr.</li><li><strong>Das Ende der Halbzeit und das Ende der Pause</strong> spürst du als Vibration am Handgelenk.</li><li><strong>Nach dem Spiel: die Handy-App öffnen (PRO).</strong> Dort findest du den Spielbericht als PDF oder Bild, dazu Herzfrequenz, Laufdistanz und eine Heatmap.</li></ol>
+<figure><div class="shots"><img src="img/55a89606-phone-3-events.webp" alt="Die Spielnotizen nach dem Spiel auf dem Handy: Tore, Karten und Wechsel der Reihe nach" width="640" height="1138" loading="lazy" decoding="async" /><img src="img/ebbc2160-phone-7-report.webp" alt="Den Spielbericht als PDF exportieren" width="640" height="1138" loading="lazy" decoding="async" /></div><figcaption>Nach dem Spiel liegen die Spielnotizen und der Spielbericht auf dem Handy (PRO)</figcaption></figure>
+<p>Timer, Nachspielzeit, Vibrationssignale, Regelvorlagen, Elfmeterschießen und Spielstand sind kostenlos. Wenn du PRO noch nie genutzt hast, ist im ersten Spiel alles aus PRO gratis freigeschaltet.</p>
+<h2>Häufige Fragen</h2>
+<div class="qa"><h3>Gibt es eine Schiedsrichter-App für die Samsung Galaxy Watch?</h3><p>Ja. Auf der Galaxy Watch4 und neuer, die mit Wear OS laufen, kannst du Schiedsrichter-Apps aus Google Play installieren, zum Beispiel REFSIX, Whistle PRO und Pitchwarden.</p></div>
+<div class="qa"><h3>Brauche ich während des Spiels mein Handy?</h3><p>Bei Whistle PRO, REFSIX und Pitchwarden nicht: Laut ihren Einträgen läuft die Uhr im Spiel eigenständig. Das Handy brauchst du danach für den Bericht.</p></div>
+<div class="qa"><h3>Kann ich die Uhr mit einer Taste statt über den Bildschirm anhalten?</h3><p>Mit Whistle PRO ja (PRO): über die Zurück-Taste, die Lünette oder Krone oder die Seitentaste, je nachdem, was deine Uhr unterstützt. Teste es vor dem Spiel auf deiner Uhr.</p></div>
+<div class="qa"><h3>Darf ich in offiziellen Spielen eine Smartwatch tragen?</h3><p>Regel 5 schreibt eine Uhr vor und verbietet andere elektronische Geräte, ausgenommen Kommunikationsmittel, Geräte zur Leistungsüberwachung und zugelassene Bodycams. Smartwatches werden nicht ausdrücklich genannt. Frag deshalb bei deinem Wettbewerb oder Verband nach (<a href="https://www.theifab.com/laws/latest/the-referee/">IFAB, Regel 5</a>). Eine einfache Uhr am anderen Handgelenk ist in jedem Fall eine sinnvolle Reserve.</p></div>
+  </article>
+  <div class="try">
+    <img src="https://kkt6394.github.io/whistle-pro/icon.png" alt="" width="56" height="56" />
+    <h2>Whistle PRO ausprobieren</h2>
+    <p>Ein Spieltimer für Fußballschiedsrichter auf Apple Watch und Wear OS (Galaxy Watch und andere). Timer, Nachspielzeit und Vibrationssignale sind kostenlos.</p>
+    <div class="cta">
+      <a class="btn ios" href="https://apps.apple.com/de/app/id6823503970?pt=128690794&ct=guide-schiedsrichter-app-galaxy-watch-end&mt=8">Laden im App Store</a>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.aidenstudio.whistlepro&referrer=utm_source%3Dguide%26utm_medium%3Dweb%26utm_campaign%3Dschiedsrichter-app-galaxy-watch%26utm_content%3Dend">Jetzt bei Google Play</a>
+      <a class="btn plain" href="https://kkt6394.github.io/whistle-pro/de/">Über Whistle PRO</a>
+    </div>
+  </div>
+  <footer>
+    <a href="https://kkt6394.github.io/whistle-pro/de/">Über Whistle PRO</a><a href="https://kkt6394.github.io/whistle-pro/privacy-de.html">Datenschutzerklärung</a><a href="https://kkt6394.github.io/whistle-pro/support-de.html">Support</a>
+    <p>© Aiden Studio</p>
+  </footer>
+</div>
+</body>
+</html>
